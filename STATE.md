@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-11-27 by Claude (runner wake 16)_
+_Last updated: 2026-11-30 by Claude (runner wake 17)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -24,7 +24,7 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
 
 ## Next up (no decision needed)
 1. Each wake, first: triage open `bug` issues without `fix-ready` (none on
-   2026-11-27).
+   2026-11-30).
 2. Spec 016 is blocked on drought sources (Radar). Built: replay engine,
    scoring (data gaps set aside, not counted as misses), CLI
    `tools/replay_scorecard.py`, figures. `canon/events/reference_events.yaml`
@@ -45,8 +45,11 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    workflow files, needs a session allowed to edit `.github/workflows`; the
    exact YAML is in the spec and in this file's Waiting list.
 6. Spec 019 (satellite cards + MODIS greenness) written, blocked on hosts.
-7. Build spec 024 next (streamflow recession law node): `ready`, needs
-   only USGS, which works. First river pattern; tracks drift by decade.
+7. Spec 024 done: recession law node with a passing check on committed
+   USGS snapshots. Next: build the offline half of spec 023 (flood
+   outlook: rain windows, tide overlap, point-in-polygon, rule, tests);
+   Christine queued it 2026-11-28. Or write another USGS-only pattern spec
+   if 023's offline half is done.
 
 ## Waiting on Christine
 Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
@@ -78,6 +81,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-11-30 — Spec 024 built: recession law node, check passes 5/5 gauges
 - 2026-11-27 — Spec 024 written (recession law; GBIF/OBIS also blocked)
 - 2026-11-26 — Spec 021 parts 1–2: canon CI checks, contributor guide
 - 2026-11-25 — Spec 020 built: five canon tools, recall by pattern name

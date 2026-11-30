@@ -97,8 +97,9 @@ by-decade list survives into it (no code change expected; add a test).
    noise: the fitter recovers *b* within 0.1.
 2. Recession extraction: a hand-built series with a rain spike drops the
    rising days and the first 2 falling days, and keeps runs of ≥ 5 only.
-3. Decade drift: synthetic record whose *a* doubles in the last decade gives
-   a positive drift slope whose CI excludes 0.
+3. Decade drift: synthetic record whose *a* rises steadily (~30% per decade)
+   gives a positive drift slope whose CI excludes 0. (Amended 2026-11-30: a
+   jump in only the last decade is not a trend, and the bootstrap says so.)
 4. Offline snapshot run (`@pytest.mark.network`-free if the snapshot is
    committed): completes and writes the result JSON.
 5. `tools/canon_ci.py canon/patterns/` passes with the new node and stubs.
