@@ -1,0 +1,104 @@
+{
+  "run_at": "2026-12-03T18:50:36+00:00",
+  "split_water_year": 1990,
+  "expect": "CT coefficient > 0 in training and RMSE_B < RMSE_A out of sample, at a majority of gauges",
+  "gauges_meeting_both": 5,
+  "per_gauge": {
+    "USGS-11264500": {
+      "n_train": 75,
+      "n_test": 36,
+      "train_years": [
+        1916,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.5556,
+      "rmse_B": 0.5081,
+      "ct_coef_per_10_days": 0.1105,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 8.5,
+      "name": "Merced R at Happy Isles"
+    },
+    "USGS-11266500": {
+      "n_train": 74,
+      "n_test": 36,
+      "train_years": [
+        1917,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.4752,
+      "rmse_B": 0.4329,
+      "ct_coef_per_10_days": 0.0811,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 8.9,
+      "name": "Merced R at Pohono Bridge"
+    },
+    "USGS-11237500": {
+      "n_train": 62,
+      "n_test": 35,
+      "train_years": [
+        1929,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2025
+      ],
+      "rmse_A": 0.7731,
+      "rmse_B": 0.7299,
+      "ct_coef_per_10_days": 0.1062,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 5.6,
+      "name": "Pitman Creek"
+    },
+    "USGS-11315000": {
+      "n_train": 62,
+      "n_test": 35,
+      "train_years": [
+        1928,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2025
+      ],
+      "rmse_A": 0.8993,
+      "rmse_B": 0.8891,
+      "ct_coef_per_10_days": 0.0109,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 1.1,
+      "name": "Cole Creek"
+    },
+    "USGS-10336676": {
+      "n_train": 18,
+      "n_test": 34,
+      "train_years": [
+        1973,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.8933,
+      "rmse_B": 0.8743,
+      "ct_coef_per_10_days": 0.023,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 2.1,
+      "name": "Ward Creek (Tahoe)"
+    }
+  },
+  "pass": true
+}

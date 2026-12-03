@@ -40,6 +40,7 @@
 | 23 | `023-neighborhood-flood-outlook.md` | blocked | 2026-11-23 | | Queued by Christine 2026-11-28. Offline half done 2026-12-01: `flood_outlook.py` (rain windows, tide overlap, point-in-polygon, rule, summary, 311 aggregation) + 6 tests. Left: `flood_sources.py` adapters, MCP tool, scorecard — need api.open-meteo.com, api.tidesandcurrents.noaa.gov, data.sfgov.org |
 | 24 | `024-recession-law-node.md` | done | 2026-11-27 | 2026-11-30 | Second canon node, first river pattern. Check passed 5/5 gauges (b 1.13–1.54); a falling at Klamath and Eel. Status conjecture pending review (Radar `kinship-review-recession-law`) |
 | 25 | `025-earlier-snowmelt-timing-node.md` | done | 2026-12-02 | 2026-12-02 | Third canon node (drift as the pattern). 5/5 unregulated Sierra gauges earlier by 1.3–1.8 d/decade since 1950; CI excludes 0 at 1 gauge. Status conjecture |
+| 26 | `026-earlier-melt-late-summer-flow.md` | done | 2026-12-03 | 2026-12-03 | First "what usually follows" link, tested out of sample (train ≤1990). 5/5 gauges: timing coefficient positive and out-of-sample error lower, by 1–9% |
 | 20 | `020-canon-mcp-tools.md` | done | 2026-11-24 | 2026-11-25 | Five canon tools + ecology_memory_recall(pattern=...); 15 tests. Fully offline |
 | 21 | `021-canon-ci-and-contributing.md` | blocked | 2026-11-26 | | Parts 1–2 done 2026-11-26: tools/canon_ci.py, docs/CONTRIBUTING-canon.md, 6 tests. Part 3 (workflow files, incl. the approved CI split that unsticks PR #17) needs a session allowed to edit .github/workflows |
 

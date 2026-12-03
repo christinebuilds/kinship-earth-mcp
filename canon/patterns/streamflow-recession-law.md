@@ -218,6 +218,10 @@ evidence:
   role: check
   source: usgs-nwis
   type: dataset
+- note: first human reviewer; marked supported
+  ref: 'Domain review: christinesu, 2026-12-02 (Project Radar decision kinship-review-recession-law)'
+  role: support
+  type: expert
 id: streamflow-recession-law
 kind: empirical_law
 known_exceptions:
@@ -245,7 +249,7 @@ statement_plain: 'In dry spells a river falls by an amount that grows as a power
   and a setting how fast it drains.
 
   '
-status: conjecture
+status: supported
 variables:
 - meaning: daily mean streamflow
   symbol: Q
@@ -259,9 +263,10 @@ variables:
   unit: depends on b
 ---
 
-**Status note.** Marked `conjecture` in this canon until a human reviewer
-signs off. Hydrologists have used this relation since 1977; the status here
-records only what this canon has checked itself.
+**Status note.** Marked `supported` on 2026-12-02 by the canon's first
+human reviewer, after its check passed at all five gauges inside a range
+written down before the run. If a later run fails, CI asks for it to move to
+`contested`.
 
 ## What it says
 

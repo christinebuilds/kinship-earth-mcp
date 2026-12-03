@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-02 by Claude (runner wake 19)_
+_Last updated: 2026-12-03 by Claude (runner wake 20)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -24,7 +24,7 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
 
 ## Next up (no decision needed)
 1. Each wake, first: triage open `bug` issues without `fix-ready` (none on
-   2026-12-02).
+   2026-12-03).
 2. Spec 016 is blocked on drought sources (Radar). Built: replay engine,
    scoring (data gaps set aside, not counted as misses), CLI
    `tools/replay_scorecard.py`, figures. `canon/events/reference_events.yaml`
@@ -47,11 +47,12 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
 6. Spec 019 (satellite cards + MODIS greenness) written, blocked on hosts.
 7. Spec 023 offline half done (`shared/src/kinship_shared/flood_outlook.py`).
    Live adapters, the MCP tool and the 311 scorecard wait on hosts.
-8. Spec 025 done (earlier snowmelt timing node). Next: buffer empty again.
-   Write another USGS-only pattern (e.g. summer low-flow timing, the stub
-   025 points to) or a check that links two nodes (does earlier CT predict
-   a lower late-summer flow at the same gauge? a first "what usually
-   follows" link, tested out-of-sample per DIRECTION.md principle 2).
+8. Specs 025–026 done: snowmelt timing node; first "what follows" link
+   (earlier melt → lower late-summer flow), passes out of sample at 5/5
+   gauges with modest gains (1–9%). Recession law now `supported`
+   (Christine's review, 2026-12-02). Buffer empty: next, test the same link
+   at rain-and-snow gauges lower in the range (the node's open question),
+   or a USGS-only spec of the next canon seed that needs no blocked host.
 
 ## Waiting on Christine
 Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
@@ -83,6 +84,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-03 — Recession law marked supported; spec 026 link passes out of sample
 - 2026-12-02 — Spec 025: earlier snowmelt timing node, check passes 5/5
 - 2026-12-01 — Spec 023 offline half: flood outlook logic, 6 tests
 - 2026-11-30 — Spec 024 built: recession law node, check passes 5/5 gauges

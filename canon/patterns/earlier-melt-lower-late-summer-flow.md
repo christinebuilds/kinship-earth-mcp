@@ -1,0 +1,142 @@
+---
+aliases:
+- melt timing predicts late-summer flow
+care_status: public
+checks:
+- data:
+    adapter: usgs-nwis
+    parameter: '00060'
+    statistic: '00003'
+  expect:
+    beats_volume_only_out_of_sample: true
+    ct_coefficient: positive
+    majority_of_gauges: true
+    split_water_year: 1990
+  id: sierra-ct-latesummer-oos
+  last_run: '2026-12-03T18:50:36+00:00'
+  result:
+    gauges_meeting_both: 5
+    n_gauges: 5
+    pass: true
+    per_gauge:
+      USGS-10336676:
+        ct_coef_per_10_days: 0.023
+        improvement_pct: 2.1
+        n_test: 34
+        n_train: 18
+        rmse_A: 0.8933
+        rmse_B: 0.8743
+      USGS-11237500:
+        ct_coef_per_10_days: 0.1062
+        improvement_pct: 5.6
+        n_test: 35
+        n_train: 62
+        rmse_A: 0.7731
+        rmse_B: 0.7299
+      USGS-11264500:
+        ct_coef_per_10_days: 0.1105
+        improvement_pct: 8.5
+        n_test: 36
+        n_train: 75
+        rmse_A: 0.5556
+        rmse_B: 0.5081
+      USGS-11266500:
+        ct_coef_per_10_days: 0.0811
+        improvement_pct: 8.9
+        n_test: 36
+        n_train: 74
+        rmse_A: 0.4752
+        rmse_B: 0.4329
+      USGS-11315000:
+        ct_coef_per_10_days: 0.0109
+        improvement_pct: 1.1
+        n_test: 35
+        n_train: 62
+        rmse_A: 0.8993
+        rmse_B: 0.8891
+    snapshot: canon/snapshots/results/melt-timing-summer-flow.json
+  runner: canon/checks/melt_timing_summer_flow.py
+contributors:
+- christinesu
+edges:
+- note: a consequence of the timing shift, if it holds
+  to: earlier-snowmelt-streamflow-timing
+  type: DERIVES_FROM
+- note: an earlier start means a longer summer recession
+  to: streamflow-recession-law
+  type: INFORMS
+evidence:
+- product: daily mean discharge (00060/00003)
+  role: check
+  source: usgs-nwis
+  type: dataset
+id: earlier-melt-lower-late-summer-flow
+kind: empirical_law
+known_exceptions:
+- rain-dominated rivers
+- regulated rivers, where releases set summer flow
+layer: ecosystem
+name: Earlier melt, lower late-summer flow
+open_questions:
+- Does the link hold at rain-and-snow rivers lower in the range, where ranchers and
+  fire districts are?
+regime:
+  conditions:
+  - snowmelt-dominated, unregulated rivers
+  - the link is tested on years the fit never saw (trained to 1990, tested after)
+  scales:
+  - catchment
+  taxa: []
+statement_formal: log Q_AugSep = c0 + c1·log V + c2·CT, with c2 > 0
+statement_plain: 'At a snowmelt river, a year whose flow comes earlier runs lower
+  in August and September than a year with the same total water but later timing.
+
+  '
+status: conjecture
+variables:
+- meaning: center of timing (flow-weighted mean day of the water year)
+  symbol: CT
+  unit: days
+- meaning: annual flow volume
+  symbol: V
+  unit: sum of daily mean cfs
+- meaning: mean August-September flow
+  symbol: Q_AugSep
+  unit: cfs
+---
+
+**Status note.** `conjecture`. This is the canon's first "what usually
+follows" link, and it was written down, with its test, before the data were
+looked at.
+
+## What it says
+
+Two years can carry the same total water down a river. If one year's flow
+came early, because snow melted sooner, that year tends to run lower in
+August and September than the year whose melt came later. Volume is held
+fixed on purpose: dry years both melt early and run low, and a link that
+only said "dry years are dry" would be no use.
+
+## How it was tested
+
+For each of five undammed Sierra snowmelt gauges, a simple model was fitted
+to the years up to 1990 and then asked to predict late-summer flow in the
+years after, which it had never seen. The comparison is between a model that
+knows only the year's total water and one that also knows when it came.
+
+## First result (2026-12-03)
+
+At all five gauges, later timing went with more late-summer water in the
+training years, and adding timing improved predictions for the unseen years
+after 1990. The gains are modest: 1% to 9% less error than knowing the
+year's total water alone. At the Merced, ten days' later timing went with
+roughly 12% more August–September flow. The link is real but small at these
+gauges; total water still does most of the work.
+
+## What it would mean
+
+If the link holds, the timing of the spring melt gives a few months' notice
+of how low a river will run at the end of summer: useful for stock water,
+for irrigation planning, and for fire districts that draw from creeks. It
+does not say why melt came early, and it has not been tested on rain-fed
+rivers.
