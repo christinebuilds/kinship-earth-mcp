@@ -1,0 +1,209 @@
+{
+  "run_at": "2026-12-04T18:49:53+00:00",
+  "first_water_year": 1950,
+  "expect": "Theil-Sen slope < 0 at >= 5 of 8 gauges (spec 027)",
+  "gauges_earlier": 8,
+  "per_gauge": {
+    "USGS-12358500": {
+      "years": [
+        1950,
+        2026
+      ],
+      "n_years": 77,
+      "theil_sen_days_per_decade": -1.39,
+      "ols_days_per_decade": -1.61,
+      "ols_ci95_days_per_decade": [
+        -2.95,
+        -0.31
+      ],
+      "ci_excludes_zero": true,
+      "mean_ct_by_decade": {
+        "1950": 227.4,
+        "1960": 225.5,
+        "1970": 232.5,
+        "1980": 224.2,
+        "1990": 222.0,
+        "2000": 221.5,
+        "2010": 220.2,
+        "2020": 217.5
+      },
+      "name": "MF Flathead (MT)"
+    },
+    "USGS-06191500": {
+      "years": [
+        1950,
+        2026
+      ],
+      "n_years": 77,
+      "theil_sen_days_per_decade": -1.44,
+      "ols_days_per_decade": -1.25,
+      "ols_ci95_days_per_decade": [
+        -2.08,
+        -0.39
+      ],
+      "ci_excludes_zero": true,
+      "mean_ct_by_decade": {
+        "1950": 240.6,
+        "1960": 237.1,
+        "1970": 238.0,
+        "1980": 233.5,
+        "1990": 236.1,
+        "2000": 232.2,
+        "2010": 233.6,
+        "2020": 230.5
+      },
+      "name": "Yellowstone (MT)"
+    },
+    "USGS-13185000": {
+      "years": [
+        1950,
+        2026
+      ],
+      "n_years": 77,
+      "theil_sen_days_per_decade": -1.44,
+      "ols_days_per_decade": -1.63,
+      "ols_ci95_days_per_decade": [
+        -2.48,
+        -0.76
+      ],
+      "ci_excludes_zero": true,
+      "mean_ct_by_decade": {
+        "1950": 218.5,
+        "1960": 212.4,
+        "1970": 214.9,
+        "1980": 210.6,
+        "1990": 211.0,
+        "2000": 207.9,
+        "2010": 207.2,
+        "2020": 207.0
+      },
+      "name": "Boise (ID)"
+    },
+    "USGS-13317000": {
+      "years": [
+        1950,
+        2026
+      ],
+      "n_years": 77,
+      "theil_sen_days_per_decade": -1.44,
+      "ols_days_per_decade": -1.45,
+      "ols_ci95_days_per_decade": [
+        -2.3,
+        -0.57
+      ],
+      "ci_excludes_zero": true,
+      "mean_ct_by_decade": {
+        "1950": 222.9,
+        "1960": 216.4,
+        "1970": 219.0,
+        "1980": 215.0,
+        "1990": 216.1,
+        "2000": 212.6,
+        "2010": 212.8,
+        "2020": 211.8
+      },
+      "name": "Salmon (ID)"
+    },
+    "USGS-09361500": {
+      "years": [
+        1950,
+        2026
+      ],
+      "n_years": 77,
+      "theil_sen_days_per_decade": -0.64,
+      "ols_days_per_decade": -1.02,
+      "ols_ci95_days_per_decade": [
+        -2.65,
+        0.4
+      ],
+      "ci_excludes_zero": false,
+      "mean_ct_by_decade": {
+        "1950": 225.9,
+        "1960": 226.1,
+        "1970": 225.4,
+        "1980": 229.4,
+        "1990": 230.0,
+        "2000": 216.0,
+        "2010": 224.2,
+        "2020": 218.3
+      },
+      "name": "Animas (CO)"
+    },
+    "USGS-09112500": {
+      "years": [
+        1950,
+        2026
+      ],
+      "n_years": 77,
+      "theil_sen_days_per_decade": -0.91,
+      "ols_days_per_decade": -1.25,
+      "ols_ci95_days_per_decade": [
+        -2.64,
+        0.1
+      ],
+      "ci_excludes_zero": false,
+      "mean_ct_by_decade": {
+        "1950": 235.0,
+        "1960": 231.9,
+        "1970": 235.0,
+        "1980": 234.5,
+        "1990": 237.7,
+        "2000": 224.9,
+        "2010": 230.1,
+        "2020": 223.4
+      },
+      "name": "East River (CO)"
+    },
+    "USGS-12451000": {
+      "years": [
+        1950,
+        2026
+      ],
+      "n_years": 77,
+      "theil_sen_days_per_decade": -2.62,
+      "ols_days_per_decade": -2.84,
+      "ols_ci95_days_per_decade": [
+        -4.23,
+        -1.51
+      ],
+      "ci_excludes_zero": true,
+      "mean_ct_by_decade": {
+        "1950": 229.8,
+        "1960": 226.9,
+        "1970": 234.8,
+        "1980": 226.5,
+        "1990": 222.5,
+        "2000": 219.9,
+        "2010": 217.0,
+        "2020": 209.1
+      },
+      "name": "Stehekin (WA)"
+    },
+    "USGS-10128500": {
+      "years": [
+        1950,
+        2026
+      ],
+      "n_years": 77,
+      "theil_sen_days_per_decade": -1.05,
+      "ols_days_per_decade": -0.94,
+      "ols_ci95_days_per_decade": [
+        -1.91,
+        0.07
+      ],
+      "ci_excludes_zero": false,
+      "mean_ct_by_decade": {
+        "1950": 229.8,
+        "1960": 229.3,
+        "1970": 228.8,
+        "1980": 227.4,
+        "1990": 231.2,
+        "2000": 223.7,
+        "2010": 226.2,
+        "2020": 221.6
+      },
+      "name": "Weber (UT)"
+    }
+  },
+  "pass": true
+}

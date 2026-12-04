@@ -110,6 +110,65 @@ checks:
         - 2025
     snapshot: canon/snapshots/results/snowmelt-timing.json
   runner: canon/checks/snowmelt_timing.py
+- data:
+    adapter: usgs-nwis
+    parameter: '00060'
+    statistic: '00003'
+  expect:
+    at_least_gauges: 5
+    from_water_year: 1950
+    of_gauges: 8
+    theil_sen_slope: negative
+  id: west-ct-trend
+  last_run: '2026-12-04T18:49:53+00:00'
+  result:
+    ci_excludes_zero: 5
+    gauges_earlier: 8
+    n_gauges: 8
+    pass: true
+    per_gauge:
+      USGS-06191500:
+        ols_ci95_days_per_decade:
+        - -2.08
+        - -0.39
+        theil_sen_days_per_decade: -1.44
+      USGS-09112500:
+        ols_ci95_days_per_decade:
+        - -2.64
+        - 0.1
+        theil_sen_days_per_decade: -0.91
+      USGS-09361500:
+        ols_ci95_days_per_decade:
+        - -2.65
+        - 0.4
+        theil_sen_days_per_decade: -0.64
+      USGS-10128500:
+        ols_ci95_days_per_decade:
+        - -1.91
+        - 0.07
+        theil_sen_days_per_decade: -1.05
+      USGS-12358500:
+        ols_ci95_days_per_decade:
+        - -2.95
+        - -0.31
+        theil_sen_days_per_decade: -1.39
+      USGS-12451000:
+        ols_ci95_days_per_decade:
+        - -4.23
+        - -1.51
+        theil_sen_days_per_decade: -2.62
+      USGS-13185000:
+        ols_ci95_days_per_decade:
+        - -2.48
+        - -0.76
+        theil_sen_days_per_decade: -1.44
+      USGS-13317000:
+        ols_ci95_days_per_decade:
+        - -2.3
+        - -0.57
+        theil_sen_days_per_decade: -1.44
+    snapshot: canon/snapshots/results/snowmelt-timing-west.json
+  runner: canon/checks/snowmelt_timing_west.py
 contributors:
 - christinesu
 edges:
@@ -196,6 +255,15 @@ at a majority of gauges). But the year-to-year swings are large, and only at
 the Merced at Happy Isles does the 95% interval clearly exclude no change;
 at the other four, no trend is also consistent with the data on its own.
 The agreement across all five is stronger evidence than any one gauge.
+
+## Second check (2026-12-04)
+
+The reviewer kept this pattern as `conjecture` until a broader check
+existed. Eight more unregulated snowmelt rivers, in Montana, Idaho,
+Colorado, Washington and Utah, were chosen and the expectation written down
+(earlier at 5 or more of 8) before any data were read. All eight moved
+earlier since 1950, by 0.6 to 2.6 days per decade, and at five of them the
+95% interval excludes no change. Across both checks: 13 of 13 gauges earlier.
 
 ## What it means downstream
 

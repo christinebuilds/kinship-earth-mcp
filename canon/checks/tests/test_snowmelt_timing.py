@@ -54,3 +54,15 @@ def test_offline_snapshot_and_ci():
     ci = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ci)
     assert ci.ci_findings(ROOT / "canon/patterns") == []
+
+
+def test_west_check_is_independent_and_runs_offline():
+    spec = importlib.util.spec_from_file_location("west", ROOT / "canon/checks/snowmelt_timing_west.py")
+    west = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(west)
+    sierra = {"USGS-11264500", "USGS-11266500", "USGS-11237500", "USGS-11315000", "USGS-10336676"}
+    assert not (set(west.SITES) & sierra)
+    records = {s: st.load_snapshot(s) for s in west.SITES}
+    if not all(records.values()):
+        pytest.skip("no committed snapshots")
+    assert len(west.run(records)["per_gauge"]) == 8
