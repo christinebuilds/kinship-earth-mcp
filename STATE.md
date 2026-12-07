@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-04 by Claude (runner wake 21)_
+_Last updated: 2026-12-07 by Claude (runner wake 22)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -23,8 +23,8 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
 - Specs 017 and 022 done earlier.
 
 ## Next up (no decision needed)
-1. Each wake, first: triage open `bug` issues without `fix-ready` (none on
-   2026-12-04).
+1. Each wake, first: triage open `bug` issues without `fix-ready` (issue #19 on 2026-12-07: fixed, see
+   Waiting).
 2. Spec 016 is blocked on drought sources (Radar). Built: replay engine,
    scoring (data gaps set aside, not counted as misses), CLI
    `tools/replay_scorecard.py`, figures. `canon/events/reference_events.yaml`
@@ -54,6 +54,10 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    gauges (snapshots already committed), then at rain-and-snow gauges.
 
 ## Waiting on Christine
+- **Bug #19 fix** (eBird times labeled UTC, off by 8 h): fixed with a failing
+  test first; commit is on this branch and on local `fix/issue-19`. Pushing
+  that branch and opening the PR was refused by this session's permission
+  check, so the issue is not labeled `fix-ready`. Radar `merge-fix-19`.
 Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - **CI workflow edit**: needs a session allowed to edit `.github/workflows`.
   Plan: `test.yml` runs the offline command with `-m "not network"`;
@@ -83,6 +87,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-07 — Fixed bug #19 (eBird local time); PR blocked by permissions
 - 2026-12-04 — Spec 027: snowmelt timing second check, 8/8 western rivers earlier
 - 2026-12-03 — Recession law marked supported; spec 026 link passes out of sample
 - 2026-12-02 — Spec 025: earlier snowmelt timing node, check passes 5/5
