@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import os
 from datetime import datetime, timezone
+from functools import lru_cache
+from zoneinfo import ZoneInfo
 from math import radians, sin, cos, sqrt, atan2
 from typing import Optional
 
@@ -34,6 +36,30 @@ from kinship_shared.retry import http_get_with_retry
 
 # eBird API 2.0 base URL
 BASE_URL = "https://api.ebird.org/v2"
+
+
+@lru_cache(maxsize=1)
+def _tz_finder():
+    from timezonefinder import TimezoneFinder
+    return TimezoneFinder()
+
+
+@lru_cache(maxsize=4096)
+def _zone_at(lat: float, lng: float):
+    """IANA time zone at a point; UTC when the point is at sea or unknown."""
+    name = _tz_finder().timezone_at(lat=lat, lng=lng)
+    return ZoneInfo(name) if name else timezone.utc
+
+
+def parse_obs_dt(obs_dt: str, lat: float, lng: float) -> datetime:
+    """eBird's obsDt is the local clock time at the observation (issue #19).
+    Attach the time zone of that place, so the instant is right and the local
+    hour is kept. DST is handled by zoneinfo for the observation's date."""
+    try:
+        naive = datetime.strptime(obs_dt, "%Y-%m-%d %H:%M")
+    except ValueError:
+        naive = datetime.strptime(obs_dt, "%Y-%m-%d")
+    return naive.replace(tzinfo=_zone_at(round(lat, 3), round(lng, 3)))
 
 
 class EBirdAdapter(EcologicalAdapter):
@@ -168,11 +194,9 @@ class EBirdAdapter(EcologicalAdapter):
             if lat is None or lng is None or not sci_name or not obs_dt:
                 return None
 
-            # Parse date — eBird returns "YYYY-MM-DD HH:MM" or "YYYY-MM-DD"
-            try:
-                observed_at = datetime.strptime(obs_dt, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
-            except ValueError:
-                observed_at = datetime.strptime(obs_dt, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            # eBird returns "YYYY-MM-DD HH:MM" or "YYYY-MM-DD" in local time
+            # at the observation, not UTC (issue #19).
+            observed_at = parse_obs_dt(obs_dt, lat, lng)
 
             # Quality assessment
             obs_valid = record.get("obsValid", False)
