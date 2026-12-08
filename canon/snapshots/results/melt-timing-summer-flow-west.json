@@ -1,0 +1,161 @@
+{
+  "run_at": "2026-12-08T18:48:45+00:00",
+  "split_water_year": 1990,
+  "expect": "CT coef > 0 in training and RMSE_B < RMSE_A, at >= 5 of 8 gauges (spec 028)",
+  "gauges_meeting_both": 7,
+  "per_gauge": {
+    "USGS-12358500": {
+      "n_train": 51,
+      "n_test": 36,
+      "train_years": [
+        1940,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.3149,
+      "rmse_B": 0.249,
+      "ct_coef_per_10_days": 0.0763,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 20.9,
+      "name": "MF Flathead (MT)"
+    },
+    "USGS-06191500": {
+      "n_train": 84,
+      "n_test": 36,
+      "train_years": [
+        1890,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.2064,
+      "rmse_B": 0.1584,
+      "ct_coef_per_10_days": 0.0938,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 23.3,
+      "name": "Yellowstone (MT)"
+    },
+    "USGS-13185000": {
+      "n_train": 79,
+      "n_test": 36,
+      "train_years": [
+        1912,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.1295,
+      "rmse_B": 0.1019,
+      "ct_coef_per_10_days": 0.0573,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 21.3,
+      "name": "Boise (ID)"
+    },
+    "USGS-13317000": {
+      "n_train": 78,
+      "n_test": 36,
+      "train_years": [
+        1911,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.1352,
+      "rmse_B": 0.1055,
+      "ct_coef_per_10_days": 0.0523,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 22.0,
+      "name": "Salmon (ID)"
+    },
+    "USGS-09361500": {
+      "n_train": 78,
+      "n_test": 36,
+      "train_years": [
+        1898,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.3585,
+      "rmse_B": 0.3695,
+      "ct_coef_per_10_days": 0.1662,
+      "ct_coef_positive": true,
+      "b_beats_a": false,
+      "improvement_pct": -3.1,
+      "name": "Animas (CO)"
+    },
+    "USGS-09112500": {
+      "n_train": 68,
+      "n_test": 36,
+      "train_years": [
+        1911,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.2138,
+      "rmse_B": 0.1827,
+      "ct_coef_per_10_days": 0.1433,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 14.5,
+      "name": "East River (CO)"
+    },
+    "USGS-12451000": {
+      "n_train": 67,
+      "n_test": 36,
+      "train_years": [
+        1912,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.3161,
+      "rmse_B": 0.2355,
+      "ct_coef_per_10_days": 0.0664,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 25.5,
+      "name": "Stehekin (WA)"
+    },
+    "USGS-10128500": {
+      "n_train": 86,
+      "n_test": 36,
+      "train_years": [
+        1905,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.2422,
+      "rmse_B": 0.2184,
+      "ct_coef_per_10_days": 0.1197,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 9.8,
+      "name": "Weber (UT)"
+    }
+  },
+  "pass": true
+}

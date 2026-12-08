@@ -48,3 +48,14 @@ def test_offline_run_and_canon_ci():
     ci = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ci)
     assert ci.ci_findings(ROOT / "canon/patterns") == []
+
+
+def test_west_link_check_runs_offline():
+    spec = importlib.util.spec_from_file_location("mtsf_west", ROOT / "canon/checks/melt_timing_summer_flow_west.py")
+    w = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(w)
+    records = {s: m.st.load_snapshot(s) for s in w.west.SITES}
+    if not all(records.values()):
+        pytest.skip("no committed snapshots")
+    res = w.run(records)
+    assert set(res["per_gauge"]) == set(w.west.SITES) and len(res["per_gauge"]) == 8

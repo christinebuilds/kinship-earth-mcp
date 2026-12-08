@@ -56,6 +56,65 @@ checks:
         rmse_B: 0.8891
     snapshot: canon/snapshots/results/melt-timing-summer-flow.json
   runner: canon/checks/melt_timing_summer_flow.py
+- data:
+    adapter: usgs-nwis
+    parameter: '00060'
+    statistic: '00003'
+  expect:
+    at_least_gauges: 5
+    beats_volume_only_out_of_sample: true
+    ct_coefficient: positive
+    of_gauges: 8
+    split_water_year: 1990
+  id: west-ct-latesummer-oos
+  last_run: '2026-12-08T18:48:45+00:00'
+  result:
+    gauges_meeting_both: 7
+    n_gauges: 8
+    pass: true
+    per_gauge:
+      USGS-06191500:
+        ct_coef_per_10_days: 0.0938
+        improvement_pct: 23.3
+        rmse_A: 0.2064
+        rmse_B: 0.1584
+      USGS-09112500:
+        ct_coef_per_10_days: 0.1433
+        improvement_pct: 14.5
+        rmse_A: 0.2138
+        rmse_B: 0.1827
+      USGS-09361500:
+        ct_coef_per_10_days: 0.1662
+        improvement_pct: -3.1
+        rmse_A: 0.3585
+        rmse_B: 0.3695
+      USGS-10128500:
+        ct_coef_per_10_days: 0.1197
+        improvement_pct: 9.8
+        rmse_A: 0.2422
+        rmse_B: 0.2184
+      USGS-12358500:
+        ct_coef_per_10_days: 0.0763
+        improvement_pct: 20.9
+        rmse_A: 0.3149
+        rmse_B: 0.249
+      USGS-12451000:
+        ct_coef_per_10_days: 0.0664
+        improvement_pct: 25.5
+        rmse_A: 0.3161
+        rmse_B: 0.2355
+      USGS-13185000:
+        ct_coef_per_10_days: 0.0573
+        improvement_pct: 21.3
+        rmse_A: 0.1295
+        rmse_B: 0.1019
+      USGS-13317000:
+        ct_coef_per_10_days: 0.0523
+        improvement_pct: 22.0
+        rmse_A: 0.1352
+        rmse_B: 0.1055
+    snapshot: canon/snapshots/results/melt-timing-summer-flow-west.json
+  runner: canon/checks/melt_timing_summer_flow_west.py
 contributors:
 - christinesu
 edges:
@@ -132,6 +191,16 @@ after 1990. The gains are modest: 1% to 9% less error than knowing the
 year's total water alone. At the Merced, ten days' later timing went with
 roughly 12% more August–September flow. The link is real but small at these
 gauges; total water still does most of the work.
+
+## Second check (2026-12-08)
+
+The same test, written down first, at eight more snowmelt rivers in
+Montana, Idaho, Colorado, Washington and Utah. Seven of eight passed both
+parts, and the gains were larger than in the Sierra: knowing the timing cut
+the error for unseen years by 10% to 26%. The Animas at Durango was the
+exception: later timing still went with more late-summer water in the
+training years, but adding timing did not improve its predictions after
+1990.
 
 ## What it would mean
 

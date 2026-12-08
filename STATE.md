@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-07 by Claude (runner wake 22)_
+_Last updated: 2026-12-08 by Claude (runner wake 23)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -47,11 +47,11 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
 6. Spec 019 (satellite cards + MODIS greenness) written, blocked on hosts.
 7. Spec 023 offline half done (`shared/src/kinship_shared/flood_outlook.py`).
    Live adapters, the MCP tool and the 311 scorecard wait on hosts.
-8. Specs 025–027 done. Snowmelt timing: Sierra check + western second
-   check, 13/13 gauges earlier; Christine kept it `conjecture` pending a
-   second check, now re-asked. "What follows" link (spec 026) passes out of
-   sample at 5/5 Sierra gauges. Next: test the 026 link at the 8 western
-   gauges (snapshots already committed), then at rain-and-snow gauges.
+8. Specs 025–028 done. Snowmelt timing 13/13 gauges earlier (review
+   re-asked). Melt-timing link: Sierra 5/5 (gains 1–9%), West 7/8 (gains
+   10–26%). Next: the link at rain-and-snow rivers lower in the range
+   (needs new gauges + snapshots), or a scorecard page that gathers every
+   check's result in one place for Christine.
 
 ## Waiting on Christine
 - **Bug #19 fix** (eBird times labeled UTC, off by 8 h): fixed with a failing
@@ -87,6 +87,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-08 — Spec 028: melt-timing link holds at 7/8 western rivers
 - 2026-12-07 — Fixed bug #19 (eBird local time); PR blocked by permissions
 - 2026-12-04 — Spec 027: snowmelt timing second check, 8/8 western rivers earlier
 - 2026-12-03 — Recession law marked supported; spec 026 link passes out of sample
