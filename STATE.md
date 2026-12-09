@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-08 by Claude (runner wake 23)_
+_Last updated: 2026-12-09 by Claude (runner wake 24)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -50,8 +50,8 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
 8. Specs 025–028 done. Snowmelt timing 13/13 gauges earlier (review
    re-asked). Melt-timing link: Sierra 5/5 (gains 1–9%), West 7/8 (gains
    10–26%). Next: the link at rain-and-snow rivers lower in the range
-   (needs new gauges + snapshots), or a scorecard page that gathers every
-   check's result in one place for Christine.
+   (needs new gauges + snapshots). Scorecard page done: canon/SCORECARD.md
+   (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
 - **Bug #19 fix** (eBird times labeled UTC, off by 8 h): fixed with a failing
@@ -87,6 +87,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-09 — canon/SCORECARD.md: every pattern and check on one page
 - 2026-12-08 — Spec 028: melt-timing link holds at 7/8 western rivers
 - 2026-12-07 — Fixed bug #19 (eBird local time); PR blocked by permissions
 - 2026-12-04 — Spec 027: snowmelt timing second check, 8/8 western rivers earlier

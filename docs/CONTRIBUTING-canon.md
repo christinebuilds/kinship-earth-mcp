@@ -71,7 +71,8 @@ data. It must:
 - run from cached data with `--offline`, so CI and other people can repeat it;
 - write a result JSON under `canon/snapshots/results/` with `pass: true` or `false`;
 - update the pattern file's `checks[].last_run` and `result`;
-- come with tests that run on synthetic data.
+- come with tests that run on synthetic data;
+- be followed by `tools/canon_scorecard.py`, which regenerates `canon/SCORECARD.md` (a test fails if it is stale).
 
 **Count-based patterns need true counts.** Presence-only sightings (GBIF,
 iNaturalist) record that something was seen, not how many or where nobody

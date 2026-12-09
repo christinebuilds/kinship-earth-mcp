@@ -134,6 +134,7 @@ These combine multiple data sources in a single answer:
 | `canon_propose` | Check a draft pattern (schema, duplicates) before opening a pull request |
 
 To add a pattern yourself, see [docs/CONTRIBUTING-canon.md](docs/CONTRIBUTING-canon.md).
+Every pattern's status and latest check result: [canon/SCORECARD.md](canon/SCORECARD.md).
 
 **What "normal" means.** River flow is compared with one nearby USGS gauge's own daily record for the same two weeks of the year, over every year the gauge has measured (often 50 to 85 years), and reported as a percentile that names the gauge and the record length. Climate normals are the 30 years before this one for the same time of year, with the warming or cooling trend per decade reported alongside.
 
