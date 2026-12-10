@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-09 by Claude (runner wake 24)_
+_Last updated: 2026-12-10 by Claude (runner wake 25)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -49,8 +49,10 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    Live adapters, the MCP tool and the 311 scorecard wait on hosts.
 8. Specs 025–028 done. Snowmelt timing 13/13 gauges earlier (review
    re-asked). Melt-timing link: Sierra 5/5 (gains 1–9%), West 7/8 (gains
-   10–26%). Next: the link at rain-and-snow rivers lower in the range
-   (needs new gauges + snapshots). Scorecard page done: canon/SCORECARD.md
+   10–26%), rain-and-snow 6/6 (5–34%, spec 029; predicted weaker, wasn't).
+   Next: write a spec separating late melt from late spring rain at the
+   rain-and-snow rivers (e.g. CT vs April–June precipitation from the
+   Open-Meteo archive, which is reachable). Scorecard page done: canon/SCORECARD.md
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
@@ -87,6 +89,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-10 — Spec 029: melt-timing link holds at 6/6 rain-and-snow rivers
 - 2026-12-09 — canon/SCORECARD.md: every pattern and check on one page
 - 2026-12-08 — Spec 028: melt-timing link holds at 7/8 western rivers
 - 2026-12-07 — Fixed bug #19 (eBird local time); PR blocked by permissions
@@ -107,6 +110,10 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - 2026-11-14 — Spec 015 finished (live gauges, 30-yr normals); network Radar row applied
 - 2026-11-14 — Spec 022 built: `ecology_whats_changed`
 - 2026-11-13 — Merged main; INFORMS edge; offline half of spec 015
+
+## Network note (2026-12-10)
+The proxy asks the runner to stop probing blocked hosts. Don't curl them
+each wake; check the Radar for Christine's Settings change instead.
 
 ## How to resume
 - Protocol: `CLAUDE.md`; queue: `specs/QUEUE.md`. Decisions: Project Radar.

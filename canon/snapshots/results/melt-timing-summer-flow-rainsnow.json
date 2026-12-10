@@ -1,0 +1,123 @@
+{
+  "run_at": "2026-12-10T18:50:25+00:00",
+  "split_water_year": 1990,
+  "expect": "CT coef > 0 in training and RMSE_B < RMSE_A, at >= 4 of 6 gauges (spec 029)",
+  "gauges_meeting_both": 6,
+  "per_gauge": {
+    "USGS-11335000": {
+      "n_train": 80,
+      "n_test": 35,
+      "train_years": [
+        1908,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 1.3567,
+      "rmse_B": 1.2841,
+      "ct_coef_per_10_days": 0.1602,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 5.4,
+      "name": "Cosumnes (CA)"
+    },
+    "USGS-11413000": {
+      "n_train": 59,
+      "n_test": 36,
+      "train_years": [
+        1931,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.1531,
+      "rmse_B": 0.1005,
+      "ct_coef_per_10_days": 0.0473,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 34.4,
+      "name": "N Yuba (CA)"
+    },
+    "USGS-12134500": {
+      "n_train": 62,
+      "n_test": 36,
+      "train_years": [
+        1929,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.5147,
+      "rmse_B": 0.3829,
+      "ct_coef_per_10_days": 0.1087,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 25.6,
+      "name": "Skykomish (WA)"
+    },
+    "USGS-12167000": {
+      "n_train": 62,
+      "n_test": 36,
+      "train_years": [
+        1929,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.4761,
+      "rmse_B": 0.3924,
+      "ct_coef_per_10_days": 0.1487,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 17.6,
+      "name": "NF Stillaguamish (WA)"
+    },
+    "USGS-14222500": {
+      "n_train": 61,
+      "n_test": 36,
+      "train_years": [
+        1930,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.4485,
+      "rmse_B": 0.4105,
+      "ct_coef_per_10_days": 0.1772,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 8.5,
+      "name": "EF Lewis (WA)"
+    },
+    "USGS-14113000": {
+      "n_train": 64,
+      "n_test": 36,
+      "train_years": [
+        1910,
+        1990
+      ],
+      "test_years": [
+        1991,
+        2026
+      ],
+      "rmse_A": 0.0949,
+      "rmse_B": 0.0832,
+      "ct_coef_per_10_days": 0.0331,
+      "ct_coef_positive": true,
+      "b_beats_a": true,
+      "improvement_pct": 12.3,
+      "name": "Klickitat (WA)"
+    }
+  },
+  "pass": true
+}

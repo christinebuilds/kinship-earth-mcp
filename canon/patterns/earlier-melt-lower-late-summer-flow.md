@@ -115,6 +115,55 @@ checks:
         rmse_B: 0.1055
     snapshot: canon/snapshots/results/melt-timing-summer-flow-west.json
   runner: canon/checks/melt_timing_summer_flow_west.py
+- data:
+    adapter: usgs-nwis
+    parameter: '00060'
+    statistic: '00003'
+  expect:
+    at_least_gauges: 4
+    beats_volume_only_out_of_sample: true
+    ct_coefficient: positive
+    of_gauges: 6
+    split_water_year: 1990
+  id: rainsnow-ct-latesummer-oos
+  last_run: '2026-12-10T18:50:25+00:00'
+  result:
+    gauges_meeting_both: 6
+    n_gauges: 6
+    pass: true
+    per_gauge:
+      USGS-11335000:
+        ct_coef_per_10_days: 0.1602
+        improvement_pct: 5.4
+        rmse_A: 1.3567
+        rmse_B: 1.2841
+      USGS-11413000:
+        ct_coef_per_10_days: 0.0473
+        improvement_pct: 34.4
+        rmse_A: 0.1531
+        rmse_B: 0.1005
+      USGS-12134500:
+        ct_coef_per_10_days: 0.1087
+        improvement_pct: 25.6
+        rmse_A: 0.5147
+        rmse_B: 0.3829
+      USGS-12167000:
+        ct_coef_per_10_days: 0.1487
+        improvement_pct: 17.6
+        rmse_A: 0.4761
+        rmse_B: 0.3924
+      USGS-14113000:
+        ct_coef_per_10_days: 0.0331
+        improvement_pct: 12.3
+        rmse_A: 0.0949
+        rmse_B: 0.0832
+      USGS-14222500:
+        ct_coef_per_10_days: 0.1772
+        improvement_pct: 8.5
+        rmse_A: 0.4485
+        rmse_B: 0.4105
+    snapshot: canon/snapshots/results/melt-timing-summer-flow-rainsnow.json
+  runner: canon/checks/melt_timing_summer_flow_rainsnow.py
 contributors:
 - christinesu
 edges:
@@ -201,6 +250,19 @@ the error for unseen years by 10% to 26%. The Animas at Durango was the
 exception: later timing still went with more late-summer water in the
 training years, but adding timing did not improve its predictions after
 1990.
+
+## Third check: rain-and-snow rivers (2026-12-10)
+
+Six unregulated rivers lower in the range, fed by both rain and snow
+(Cosumnes and North Yuba in California; Skykomish, North Fork
+Stillaguamish, East Fork Lewis and Klickitat in Washington). The
+prediction written beforehand was that the link would be weaker here. It
+was not: all six passed, with 5% to 34% less error on unseen years.
+
+A caution on meaning. At these rivers a later center of timing can come
+from late spring rain as well as late melt, so here the pattern is about
+when the year's water arrives, not about snow alone. The name of this node
+describes the snowmelt rivers it was found at.
 
 ## What it would mean
 

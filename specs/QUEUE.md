@@ -43,6 +43,7 @@
 | 26 | `026-earlier-melt-late-summer-flow.md` | done | 2026-12-03 | 2026-12-03 | First "what usually follows" link, tested out of sample (train ≤1990). 5/5 gauges: timing coefficient positive and out-of-sample error lower, by 1–9% |
 | 27 | `027-snowmelt-timing-second-check.md` | done | 2026-12-04 | 2026-12-04 | Second check for snowmelt timing, 8 unregulated rivers in MT/ID/CO/WA/UT: 8/8 earlier, 5 with CI excluding 0. Reviewer re-asked (Radar `kinship-review-snowmelt-timing-2`) |
 | 28 | `028-melt-link-western-check.md` | done | 2026-12-08 | 2026-12-08 | Second check for the melt-timing link: 7/8 western rivers pass out of sample (gains 10–26%); Animas fails |
+| 29 | `029-melt-link-rain-snow-rivers.md` | done | 2026-12-10 | 2026-12-10 | Link at 6 rain-and-snow rivers: 6/6 pass (5–34% better out of sample). Predicted weaker; it was not |
 | 20 | `020-canon-mcp-tools.md` | done | 2026-11-24 | 2026-11-25 | Five canon tools + ecology_memory_recall(pattern=...); 15 tests. Fully offline |
 | 21 | `021-canon-ci-and-contributing.md` | blocked | 2026-11-26 | | Parts 1–2 done 2026-11-26: tools/canon_ci.py, docs/CONTRIBUTING-canon.md, 6 tests. Part 3 (workflow files, incl. the approved CI split that unsticks PR #17) needs a session allowed to edit .github/workflows |
 

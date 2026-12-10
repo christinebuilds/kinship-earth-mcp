@@ -59,3 +59,14 @@ def test_west_link_check_runs_offline():
         pytest.skip("no committed snapshots")
     res = w.run(records)
     assert set(res["per_gauge"]) == set(w.west.SITES) and len(res["per_gauge"]) == 8
+
+
+def test_rainsnow_link_check_runs_offline():
+    spec = importlib.util.spec_from_file_location("mtsf_rs", ROOT / "canon/checks/melt_timing_summer_flow_rainsnow.py")
+    rs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rs)
+    records = {s: m.st.load_snapshot(s) for s in rs.SITES}
+    if not all(records.values()):
+        pytest.skip("no committed snapshots")
+    res = rs.run(records)
+    assert set(res["per_gauge"]) == set(rs.SITES) and len(res["per_gauge"]) == 6
