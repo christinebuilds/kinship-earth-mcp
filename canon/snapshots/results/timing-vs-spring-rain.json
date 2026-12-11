@@ -1,0 +1,75 @@
+{
+  "run_at": "2026-12-11T18:50:31+00:00",
+  "expect": "CT coef > 0 and C beats D out of sample at >= 4 of 6 gauges (spec 030)",
+  "gauges_timing_adds": 6,
+  "per_gauge": {
+    "USGS-11335000": {
+      "n_train": 50,
+      "n_test": 35,
+      "ct_coef_per_10_days": 0.1554,
+      "rain_coef": -0.3209,
+      "rmse_D": 1.4039,
+      "rmse_C": 1.3339,
+      "improvement_pct": 5.0,
+      "ct_adds": true,
+      "name": "Cosumnes (CA)"
+    },
+    "USGS-11413000": {
+      "n_train": 51,
+      "n_test": 36,
+      "ct_coef_per_10_days": 0.0517,
+      "rain_coef": 0.0452,
+      "rmse_D": 0.1562,
+      "rmse_C": 0.1077,
+      "improvement_pct": 31.0,
+      "ct_adds": true,
+      "name": "N Yuba (CA)"
+    },
+    "USGS-12134500": {
+      "n_train": 51,
+      "n_test": 36,
+      "ct_coef_per_10_days": 0.1176,
+      "rain_coef": 0.2654,
+      "rmse_D": 0.5394,
+      "rmse_C": 0.4022,
+      "improvement_pct": 25.4,
+      "ct_adds": true,
+      "name": "Skykomish (WA)"
+    },
+    "USGS-12167000": {
+      "n_train": 51,
+      "n_test": 36,
+      "ct_coef_per_10_days": 0.1562,
+      "rain_coef": 0.1748,
+      "rmse_D": 0.5085,
+      "rmse_C": 0.4194,
+      "improvement_pct": 17.5,
+      "ct_adds": true,
+      "name": "NF Stillaguamish (WA)"
+    },
+    "USGS-14222500": {
+      "n_train": 51,
+      "n_test": 36,
+      "ct_coef_per_10_days": 0.1503,
+      "rain_coef": 0.2371,
+      "rmse_D": 0.4928,
+      "rmse_C": 0.4529,
+      "improvement_pct": 8.1,
+      "ct_adds": true,
+      "name": "EF Lewis (WA)"
+    },
+    "USGS-14113000": {
+      "n_train": 51,
+      "n_test": 36,
+      "ct_coef_per_10_days": 0.0362,
+      "rain_coef": -0.005,
+      "rmse_D": 0.0943,
+      "rmse_C": 0.0825,
+      "improvement_pct": 12.4,
+      "ct_adds": true,
+      "name": "Klickitat (WA)"
+    }
+  },
+  "pass": true,
+  "caveat": "Rain is ERA5 at the gauge point, not a basin average."
+}

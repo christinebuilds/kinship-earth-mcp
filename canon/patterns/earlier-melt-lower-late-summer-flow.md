@@ -164,6 +164,53 @@ checks:
         rmse_B: 0.4105
     snapshot: canon/snapshots/results/melt-timing-summer-flow-rainsnow.json
   runner: canon/checks/melt_timing_summer_flow_rainsnow.py
+- data:
+    adapter: usgs-nwis+era5
+    rain: ERA5 rain_sum Apr-Jun at gauge point
+  expect:
+    at_least_gauges: 4
+    ct_adds_beyond_spring_rain: true
+    of_gauges: 6
+    split_water_year: 1990
+  id: rainsnow-timing-beyond-spring-rain
+  last_run: '2026-12-11T18:50:31+00:00'
+  result:
+    gauges_meeting_both: 6
+    n_gauges: 6
+    pass: true
+    per_gauge:
+      USGS-11335000:
+        ct_coef_per_10_days: 0.1554
+        improvement_pct: 5.0
+        rmse_C: 1.3339
+        rmse_D: 1.4039
+      USGS-11413000:
+        ct_coef_per_10_days: 0.0517
+        improvement_pct: 31.0
+        rmse_C: 0.1077
+        rmse_D: 0.1562
+      USGS-12134500:
+        ct_coef_per_10_days: 0.1176
+        improvement_pct: 25.4
+        rmse_C: 0.4022
+        rmse_D: 0.5394
+      USGS-12167000:
+        ct_coef_per_10_days: 0.1562
+        improvement_pct: 17.5
+        rmse_C: 0.4194
+        rmse_D: 0.5085
+      USGS-14113000:
+        ct_coef_per_10_days: 0.0362
+        improvement_pct: 12.4
+        rmse_C: 0.0825
+        rmse_D: 0.0943
+      USGS-14222500:
+        ct_coef_per_10_days: 0.1503
+        improvement_pct: 8.1
+        rmse_C: 0.4529
+        rmse_D: 0.4928
+    snapshot: canon/snapshots/results/timing-vs-spring-rain.json
+  runner: canon/checks/timing_vs_spring_rain.py
 contributors:
 - christinesu
 edges:
@@ -263,6 +310,16 @@ A caution on meaning. At these rivers a later center of timing can come
 from late spring rain as well as late melt, so here the pattern is about
 when the year's water arrives, not about snow alone. The name of this node
 describes the snowmelt rivers it was found at.
+
+## Is it late melt or late rain? (2026-12-11)
+
+To test the caution above, April–June rain (from the ERA5 reanalysis at
+each gauge) was added to both models, with the test written down first.
+Timing still improved predictions for unseen years at all six rain-and-snow
+rivers, by 5% to 31%, about as much as without the rain term. So the link
+is not just late spring rain in disguise; timing carries something more,
+most likely late melt and water held in snow and soil. Caveat: the rain is
+one ~25 km grid cell at the gauge, not an average over the basin.
 
 ## What it would mean
 

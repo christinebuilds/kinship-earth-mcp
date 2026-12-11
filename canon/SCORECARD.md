@@ -13,8 +13,9 @@ alone leaves it at `conjecture`.
 | Earlier melt, lower late-summer flow | conjecture | `sierra-ct-latesummer-oos` | pass | 5 of 5 gauges | 2026-12-03 |
 |  |  | `west-ct-latesummer-oos` | pass | 7 of 8 gauges | 2026-12-08 |
 |  |  | `rainsnow-ct-latesummer-oos` | pass | 6 of 6 gauges | 2026-12-10 |
+|  |  | `rainsnow-timing-beyond-spring-rain` | pass | 6 of 6 gauges | 2026-12-11 |
 | Earlier snowmelt streamflow timing | conjecture | `sierra-ct-trend` | pass | 5 of 5 gauges | 2026-12-02 |
 |  |  | `west-ct-trend` | pass | 8 of 8 gauges | 2026-12-04 |
 | Taylor's power law | conjecture | `neon-landbird-tpl` | not run yet | – | – |
 
-**4 patterns, 7 checks:** 6 pass, 0 fail, 1 not run yet.
+**4 patterns, 8 checks:** 7 pass, 0 fail, 1 not run yet.
