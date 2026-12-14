@@ -45,6 +45,7 @@
 | 28 | `028-melt-link-western-check.md` | done | 2026-12-08 | 2026-12-08 | Second check for the melt-timing link: 7/8 western rivers pass out of sample (gains 10–26%); Animas fails |
 | 29 | `029-melt-link-rain-snow-rivers.md` | done | 2026-12-10 | 2026-12-10 | Link at 6 rain-and-snow rivers: 6/6 pass (5–34% better out of sample). Predicted weaker; it was not |
 | 30 | `030-timing-vs-spring-rain.md` | done | 2026-12-11 | 2026-12-11 | Timing adds beyond Apr–Jun rain at 6/6 rain-and-snow rivers (5–31%); ERA5 point rain caveat |
+| 31 | `031-budyko-water-balance-node.md` | done | 2026-12-14 | 2026-12-14 | New node, check FAILED as pre-registered: 18/20 inside limits, but curve R² < 0 (point ERA5 likely misses mountain precipitation). Retest needs basin-average P (PRISM/Daymet) |
 | 20 | `020-canon-mcp-tools.md` | done | 2026-11-24 | 2026-11-25 | Five canon tools + ecology_memory_recall(pattern=...); 15 tests. Fully offline |
 | 21 | `021-canon-ci-and-contributing.md` | blocked | 2026-11-26 | | Parts 1–2 done 2026-11-26: tools/canon_ci.py, docs/CONTRIBUTING-canon.md, 6 tests. Part 3 (workflow files, incl. the approved CI split that unsticks PR #17) needs a session allowed to edit .github/workflows |
 

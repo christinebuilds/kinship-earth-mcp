@@ -1,0 +1,198 @@
+{
+  "run_at": "2026-12-14T18:54:39+00:00",
+  "water_years": [
+    1981,
+    2020
+  ],
+  "expect": "0<=E/P<=min(1,D) at >=15 of 21 gauges, and fitted Zhang curve R2 >= 0.5 (spec 031)",
+  "n_gauges": 20,
+  "gauges_in_limits": 18,
+  "w": 0.1,
+  "r2": -1.521,
+  "limits_ok": true,
+  "curve_ok": false,
+  "pass": false,
+  "per_gauge": {
+    "USGS-11477000": {
+      "name": "Eel at Scotia (CA)",
+      "P": 1297.0,
+      "PET": 984.8,
+      "Q": 813.7,
+      "E_over_P": 0.373,
+      "dryness_D": 0.759,
+      "in_limits": true
+    },
+    "USGS-11264500": {
+      "name": "Merced, Happy Isles (CA)",
+      "P": 1069.3,
+      "PET": 1278.3,
+      "Q": 711.4,
+      "E_over_P": 0.335,
+      "dryness_D": 1.195,
+      "in_limits": true
+    },
+    "USGS-11266500": {
+      "name": "Merced, Pohono (CA)",
+      "P": 1133.0,
+      "PET": 1291.9,
+      "Q": 720.5,
+      "E_over_P": 0.364,
+      "dryness_D": 1.14,
+      "in_limits": true
+    },
+    "USGS-11237500": {
+      "name": "Pitman Creek (CA)",
+      "P": 1089.3,
+      "PET": 1124.0,
+      "Q": 683.9,
+      "E_over_P": 0.372,
+      "dryness_D": 1.032,
+      "in_limits": true
+    },
+    "USGS-11315000": {
+      "name": "Cole Creek (CA)",
+      "P": 1377.2,
+      "PET": 1208.8,
+      "Q": 1063.3,
+      "E_over_P": 0.228,
+      "dryness_D": 0.878,
+      "in_limits": true
+    },
+    "USGS-10336676": {
+      "name": "Ward Creek (CA)",
+      "P": 1058.3,
+      "PET": 1133.3,
+      "Q": 944.5,
+      "E_over_P": 0.108,
+      "dryness_D": 1.071,
+      "in_limits": true
+    },
+    "USGS-12358500": {
+      "name": "MF Flathead (MT)",
+      "P": 897.3,
+      "PET": 825.2,
+      "Q": 866.5,
+      "E_over_P": 0.034,
+      "dryness_D": 0.92,
+      "in_limits": true
+    },
+    "USGS-06191500": {
+      "name": "Yellowstone (MT)",
+      "P": 663.6,
+      "PET": 939.3,
+      "Q": 418.8,
+      "E_over_P": 0.369,
+      "dryness_D": 1.415,
+      "in_limits": true
+    },
+    "USGS-13185000": {
+      "name": "Boise (ID)",
+      "P": 718.9,
+      "PET": 1101.9,
+      "Q": 495.8,
+      "E_over_P": 0.31,
+      "dryness_D": 1.533,
+      "in_limits": true
+    },
+    "USGS-13317000": {
+      "name": "Salmon (ID)",
+      "P": 753.8,
+      "PET": 1012.3,
+      "Q": 282.0,
+      "E_over_P": 0.626,
+      "dryness_D": 1.343,
+      "in_limits": true
+    },
+    "USGS-09361500": {
+      "name": "Animas (CO)",
+      "P": 616.0,
+      "PET": 1251.4,
+      "Q": 385.4,
+      "E_over_P": 0.374,
+      "dryness_D": 2.031,
+      "in_limits": true
+    },
+    "USGS-09112500": {
+      "name": "East River (CO)",
+      "P": 510.7,
+      "PET": 1087.2,
+      "Q": 380.4,
+      "E_over_P": 0.255,
+      "dryness_D": 2.129,
+      "in_limits": true
+    },
+    "USGS-12451000": {
+      "name": "Stehekin (WA)",
+      "P": 1540.7,
+      "PET": 831.9,
+      "Q": 1520.4,
+      "E_over_P": 0.013,
+      "dryness_D": 0.54,
+      "in_limits": true
+    },
+    "USGS-10128500": {
+      "name": "Weber (UT)",
+      "P": 737.9,
+      "PET": 1061.3,
+      "Q": 440.3,
+      "E_over_P": 0.403,
+      "dryness_D": 1.438,
+      "in_limits": true
+    },
+    "USGS-11335000": {
+      "name": "Cosumnes (CA)",
+      "P": 798.8,
+      "PET": 1354.9,
+      "Q": 338.3,
+      "E_over_P": 0.577,
+      "dryness_D": 1.696,
+      "in_limits": true
+    },
+    "USGS-11413000": {
+      "name": "N Yuba (CA)",
+      "P": 1639.5,
+      "PET": 1343.0,
+      "Q": 1055.0,
+      "E_over_P": 0.357,
+      "dryness_D": 0.819,
+      "in_limits": true
+    },
+    "USGS-12134500": {
+      "name": "Skykomish (WA)",
+      "P": 2143.8,
+      "PET": 734.9,
+      "Q": 2593.6,
+      "E_over_P": -0.21,
+      "dryness_D": 0.343,
+      "in_limits": false
+    },
+    "USGS-12167000": {
+      "name": "NF Stillaguamish (WA)",
+      "P": 2522.4,
+      "PET": 700.4,
+      "Q": 2520.8,
+      "E_over_P": 0.001,
+      "dryness_D": 0.278,
+      "in_limits": true
+    },
+    "USGS-14222500": {
+      "name": "EF Lewis (WA)",
+      "P": 1881.7,
+      "PET": 829.1,
+      "Q": 1973.8,
+      "E_over_P": -0.049,
+      "dryness_D": 0.441,
+      "in_limits": false
+    },
+    "USGS-14113000": {
+      "name": "Klickitat (WA)",
+      "P": 778.1,
+      "PET": 1006.2,
+      "Q": 410.8,
+      "E_over_P": 0.472,
+      "dryness_D": 1.293,
+      "in_limits": true
+    }
+  },
+  "caveat": "P and PET are ERA5 at the gauge point, not basin averages."
+}

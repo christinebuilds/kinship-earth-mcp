@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-11 by Claude (runner wake 26)_
+_Last updated: 2026-12-14 by Claude (runner wake 27)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -50,10 +50,11 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
 8. Specs 025–028 done. Snowmelt timing 13/13 gauges earlier (review
    re-asked). Melt-timing link: Sierra 5/5 (gains 1–9%), West 7/8 (gains
    10–26%), rain-and-snow 6/6 (5–34%, spec 029; predicted weaker, wasn't).
-   Spec 030: timing adds beyond spring rain (6/6). The melt-link node now
-   has 4 passing checks; next wake, ask Christine whether it can be
-   reviewed for `supported`, and write the next pattern spec (candidate:
-   baseflow share trend, USGS-only). Scorecard page done: canon/SCORECARD.md
+   Spec 030: timing adds beyond spring rain (6/6). Spec 031: Budyko
+   water-balance node, check FAILED as pre-registered (curve R² < 0 with
+   point ERA5; limits fine 18/20). Retest needs basin-average precipitation
+   (PRISM/Daymet: new hosts, ask Christine before relying on them).
+   Hold the melt-link review question until she answers the snowmelt one. Scorecard page done: canon/SCORECARD.md
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
@@ -90,6 +91,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-14 — Spec 031: Budyko node; first failed check, reported as failed
 - 2026-12-11 — Spec 030: timing adds beyond spring rain at 6/6 rivers
 - 2026-12-10 — Spec 029: melt-timing link holds at 6/6 rain-and-snow rivers
 - 2026-12-09 — canon/SCORECARD.md: every pattern and check on one page
