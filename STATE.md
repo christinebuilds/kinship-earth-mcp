@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-14 by Claude (runner wake 27)_
+_Last updated: 2026-12-15 by Claude (runner wake 28)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -54,7 +54,10 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    water-balance node, check FAILED as pre-registered (curve R² < 0 with
    point ERA5; limits fine 18/20). Retest needs basin-average precipitation
    (PRISM/Daymet: new hosts, ask Christine before relying on them).
-   Hold the melt-link review question until she answers the snowmelt one. Scorecard page done: canon/SCORECARD.md
+   Hold the melt-link review question until she answers the snowmelt one.
+   Spec 032: Hurst node, check FAILED (3/19); all 19 H > 0.5, noted not
+   counted. Next: a pooled long-memory test written first (e.g. median H
+   across rivers vs pooled shuffles), then the next pattern. Scorecard page done: canon/SCORECARD.md
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
@@ -91,6 +94,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-15 — Spec 032: Hurst node; check failed (3/19), reported as failed
 - 2026-12-14 — Spec 031: Budyko node; first failed check, reported as failed
 - 2026-12-11 — Spec 030: timing adds beyond spring rain at 6/6 rivers
 - 2026-12-10 — Spec 029: melt-timing link holds at 6/6 rain-and-snow rivers

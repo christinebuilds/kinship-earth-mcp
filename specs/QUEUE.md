@@ -46,6 +46,7 @@
 | 29 | `029-melt-link-rain-snow-rivers.md` | done | 2026-12-10 | 2026-12-10 | Link at 6 rain-and-snow rivers: 6/6 pass (5–34% better out of sample). Predicted weaker; it was not |
 | 30 | `030-timing-vs-spring-rain.md` | done | 2026-12-11 | 2026-12-11 | Timing adds beyond Apr–Jun rain at 6/6 rain-and-snow rivers (5–31%); ERA5 point rain caveat |
 | 31 | `031-budyko-water-balance-node.md` | done | 2026-12-14 | 2026-12-14 | New node, check FAILED as pre-registered: 18/20 inside limits, but curve R² < 0 (point ERA5 likely misses mountain precipitation). Retest needs basin-average P (PRISM/Daymet) |
+| 32 | `032-hurst-phenomenon-node.md` | done | 2026-12-15 | 2026-12-15 | New node, check FAILED as pre-registered: 3/19 rivers above their shuffle bar. Not counted: all 19 have H > 0.5 (median 0.62); per-river DFA is low-powered at ~100 years |
 | 20 | `020-canon-mcp-tools.md` | done | 2026-11-24 | 2026-11-25 | Five canon tools + ecology_memory_recall(pattern=...); 15 tests. Fully offline |
 | 21 | `021-canon-ci-and-contributing.md` | blocked | 2026-11-26 | | Parts 1–2 done 2026-11-26: tools/canon_ci.py, docs/CONTRIBUTING-canon.md, 6 tests. Part 3 (workflow files, incl. the approved CI split that unsticks PR #17) needs a session allowed to edit .github/workflows |
 

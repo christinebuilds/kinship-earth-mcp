@@ -17,6 +17,7 @@ alone leaves it at `conjecture`.
 |  |  | `rainsnow-timing-beyond-spring-rain` | pass | 6 of 6 gauges | 2026-12-11 |
 | Earlier snowmelt streamflow timing | conjecture | `sierra-ct-trend` | pass | 5 of 5 gauges | 2026-12-02 |
 |  |  | `west-ct-trend` | pass | 8 of 8 gauges | 2026-12-04 |
+| Hurst phenomenon | conjecture | `western-gauges-hurst` | fail | 3 of 19 gauges | 2026-12-15 |
 | Taylor's power law | conjecture | `neon-landbird-tpl` | not run yet | – | – |
 
-**5 patterns, 9 checks:** 7 pass, 1 fail, 1 not run yet.
+**6 patterns, 10 checks:** 7 pass, 2 fail, 1 not run yet.

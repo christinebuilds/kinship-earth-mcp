@@ -1,0 +1,143 @@
+{
+  "run_at": "2026-12-15T18:54:33+00:00",
+  "expect": "H above its own shuffle 95th percentile at >= half of gauges with >= 60 years (spec 032)",
+  "n_gauges": 19,
+  "gauges_above_chance": 3,
+  "median_H": 0.622,
+  "pass": false,
+  "per_gauge": {
+    "USGS-11477000": {
+      "name": "Eel at Scotia (CA)",
+      "n_years": 114,
+      "H": 0.579,
+      "shuffle_95": 0.704,
+      "above_chance": false
+    },
+    "USGS-11264500": {
+      "name": "Merced, Happy Isles (CA)",
+      "n_years": 111,
+      "H": 0.59,
+      "shuffle_95": 0.709,
+      "above_chance": false
+    },
+    "USGS-11266500": {
+      "name": "Merced, Pohono (CA)",
+      "n_years": 110,
+      "H": 0.588,
+      "shuffle_95": 0.705,
+      "above_chance": false
+    },
+    "USGS-11237500": {
+      "name": "Pitman Creek (CA)",
+      "n_years": 97,
+      "H": 0.625,
+      "shuffle_95": 0.714,
+      "above_chance": false
+    },
+    "USGS-11315000": {
+      "name": "Cole Creek (CA)",
+      "n_years": 97,
+      "H": 0.654,
+      "shuffle_95": 0.707,
+      "above_chance": false
+    },
+    "USGS-12358500": {
+      "name": "MF Flathead (MT)",
+      "n_years": 87,
+      "H": 0.587,
+      "shuffle_95": 0.736,
+      "above_chance": false
+    },
+    "USGS-06191500": {
+      "name": "Yellowstone (MT)",
+      "n_years": 120,
+      "H": 0.771,
+      "shuffle_95": 0.696,
+      "above_chance": true
+    },
+    "USGS-13185000": {
+      "name": "Boise (ID)",
+      "n_years": 115,
+      "H": 0.695,
+      "shuffle_95": 0.697,
+      "above_chance": false
+    },
+    "USGS-13317000": {
+      "name": "Salmon (ID)",
+      "n_years": 114,
+      "H": 0.778,
+      "shuffle_95": 0.702,
+      "above_chance": true
+    },
+    "USGS-09361500": {
+      "name": "Animas (CO)",
+      "n_years": 114,
+      "H": 0.644,
+      "shuffle_95": 0.699,
+      "above_chance": false
+    },
+    "USGS-09112500": {
+      "name": "East River (CO)",
+      "n_years": 104,
+      "H": 0.621,
+      "shuffle_95": 0.702,
+      "above_chance": false
+    },
+    "USGS-12451000": {
+      "name": "Stehekin (WA)",
+      "n_years": 103,
+      "H": 0.563,
+      "shuffle_95": 0.7,
+      "above_chance": false
+    },
+    "USGS-10128500": {
+      "name": "Weber (UT)",
+      "n_years": 122,
+      "H": 0.666,
+      "shuffle_95": 0.689,
+      "above_chance": false
+    },
+    "USGS-11335000": {
+      "name": "Cosumnes (CA)",
+      "n_years": 119,
+      "H": 0.611,
+      "shuffle_95": 0.695,
+      "above_chance": false
+    },
+    "USGS-11413000": {
+      "name": "N Yuba (CA)",
+      "n_years": 95,
+      "H": 0.622,
+      "shuffle_95": 0.728,
+      "above_chance": false
+    },
+    "USGS-12134500": {
+      "name": "Skykomish (WA)",
+      "n_years": 98,
+      "H": 0.573,
+      "shuffle_95": 0.719,
+      "above_chance": false
+    },
+    "USGS-12167000": {
+      "name": "NF Stillaguamish (WA)",
+      "n_years": 98,
+      "H": 0.526,
+      "shuffle_95": 0.72,
+      "above_chance": false
+    },
+    "USGS-14222500": {
+      "name": "EF Lewis (WA)",
+      "n_years": 97,
+      "H": 0.63,
+      "shuffle_95": 0.732,
+      "above_chance": false
+    },
+    "USGS-14113000": {
+      "name": "Klickitat (WA)",
+      "n_years": 100,
+      "H": 0.813,
+      "shuffle_95": 0.712,
+      "above_chance": true
+    }
+  }
+}
