@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-15T18:54:33+00:00",
+  "run_at": "2026-12-16T18:50:45+00:00",
   "expect": "H above its own shuffle 95th percentile at >= half of gauges with >= 60 years (spec 032)",
   "n_gauges": 19,
   "gauges_above_chance": 3,
@@ -139,5 +139,12 @@
       "shuffle_95": 0.712,
       "above_chance": true
     }
+  },
+  "pooled": {
+    "median_H": 0.622,
+    "shuffled_median_95": 0.597,
+    "pass": true,
+    "gauges_H_above_half": 19,
+    "shuffled_count_above_half_95": 17
   }
 }

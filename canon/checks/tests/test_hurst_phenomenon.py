@@ -35,3 +35,25 @@ def test_offline_run():
     h.N_SHUFFLE = 50   # keep the test quick; the committed result uses 1,000
     res = h.run(recs)
     assert res["n_gauges"] >= 15 and all(r["n_years"] >= 60 for r in res["per_gauge"].values())
+
+
+def _ar1(phi, n, rng):
+    x = np.zeros(n)
+    for i in range(1, n):
+        x[i] = phi * x[i - 1] + rng.normal()
+    return x
+
+
+def test_pooled_test_null_and_mild_persistence():
+    rng = np.random.default_rng(5)
+    noise = [rng.normal(size=100) for _ in range(19)]
+    hs = [h.dfa_hurst(x) for x in noise]
+    sh = [h.shuffled_hs(x, n=60, seed=i) for i, x in enumerate(noise)]
+    assert h.pooled_test(hs, sh)["pass"] is False
+
+    mild = [_ar1(0.4, 100, rng) for _ in range(19)]
+    hs = [h.dfa_hurst(x) for x in mild]
+    sh = [h.shuffled_hs(x, n=60, seed=i) for i, x in enumerate(mild)]
+    bars = [np.percentile(s, 95) for s in sh]
+    assert sum(a > b for a, b in zip(hs, bars)) < 19          # not every river clears its own bar
+    assert h.pooled_test(hs, sh)["pass"] is True

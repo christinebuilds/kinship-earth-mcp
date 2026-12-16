@@ -64,21 +64,42 @@ def dfa_hurst(x) -> float:
     return float(np.polyfit(np.log(sizes), np.log(F), 1)[0])
 
 
-def shuffle_bar(x, n: int | None = None, seed: int = 0) -> float:
+def shuffled_hs(x, n: int | None = None, seed: int = 0) -> np.ndarray:
     n = N_SHUFFLE if n is None else n
     rng = np.random.default_rng(seed)
     x = np.asarray(x, float)
-    return float(np.percentile([dfa_hurst(rng.permutation(x)) for _ in range(n)], 95))
+    return np.array([dfa_hurst(rng.permutation(x)) for _ in range(n)])
+
+
+def shuffle_bar(x, n: int | None = None, seed: int = 0) -> float:
+    return float(np.percentile(shuffled_hs(x, n, seed), 95))
+
+
+def pooled_test(observed_h: list[float], shuffled: list[np.ndarray]) -> dict:
+    """Spec 033: observed median H across gauges vs medians of independently
+    shuffled gauges (shuffle i of every gauge forms one pooled replicate)."""
+    obs_median = float(np.median(observed_h))
+    reps = np.median(np.vstack(shuffled), axis=0)
+    above_half = np.sum(np.vstack(shuffled) > 0.5, axis=0)
+    return {
+        "median_H": round(obs_median, 3),
+        "shuffled_median_95": round(float(np.percentile(reps, 95)), 3),
+        "pass": bool(obs_median > np.percentile(reps, 95)),
+        "gauges_H_above_half": int(sum(h > 0.5 for h in observed_h)),
+        "shuffled_count_above_half_95": int(np.percentile(above_half, 95)),
+    }
 
 
 def run(records: dict) -> dict:
-    per = {}
+    per, shuffles = {}, []
     for site, rec in records.items():
         a = annual_means(rec)
         if len(a) < MIN_YEARS:
             continue
         x = np.log(a)  # log flow: years differ by factors, not amounts
-        h, bar = dfa_hurst(x), shuffle_bar(x)
+        sh = shuffled_hs(x)
+        h, bar = dfa_hurst(x), float(np.percentile(sh, 95))
+        shuffles.append(sh)
         per[site] = {"name": SITES[site], "n_years": len(a), "H": round(h, 3),
                      "shuffle_95": round(bar, 3), "above_chance": bool(h > bar)}
     n_above = sum(1 for r in per.values() if r["above_chance"])
@@ -88,6 +109,7 @@ def run(records: dict) -> dict:
         "n_gauges": len(per), "gauges_above_chance": n_above,
         "median_H": round(float(np.median([r["H"] for r in per.values()])), 3) if per else None,
         "pass": bool(per) and n_above >= len(per) / 2, "per_gauge": per,
+        "pooled": pooled_test([r["H"] for r in per.values()], shuffles) if per else None,
     }
 
 
@@ -124,6 +146,16 @@ def update_node(result: dict) -> None:
             "n_gauges": result["n_gauges"], "median_H": result["median_H"],
             "snapshot": "canon/snapshots/results/hurst-phenomenon.json",
         }
+    p = result.get("pooled")
+    if p:
+        entry = next((c for c in checks if c.get("id") == "western-gauges-hurst-pooled"), None)
+        if entry is None:
+            entry = {"id": "western-gauges-hurst-pooled", "runner": "canon/checks/hurst_phenomenon.py",
+                     "data": {"adapter": "usgs-nwis", "method": "median DFA H across gauges vs pooled shuffles"},
+                     "expect": {"median_H_above_shuffled_median_95": True}}
+            checks.append(entry)
+        entry["last_run"] = result["run_at"]
+        entry["result"] = dict(p, snapshot="canon/snapshots/results/hurst-phenomenon.json")
     NODE.write_text(frontmatter.dumps(post) + "\n")
 
 
@@ -138,6 +170,7 @@ def main() -> None:
     for r in sorted(result["per_gauge"].values(), key=lambda r: -r["H"]):
         print(f"{r['name']:26s} n={r['n_years']:3d} H={r['H']:.2f} bar={r['shuffle_95']:.2f} {'ABOVE' if r['above_chance'] else ''}")
     print(f"{result['gauges_above_chance']}/{result['n_gauges']} above chance, median H={result['median_H']}, pass={result['pass']}")
+    print(f"pooled (spec 033): {result['pooled']}")
 
 
 if __name__ == "__main__":

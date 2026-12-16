@@ -12,12 +12,27 @@ checks:
   expect:
     above_shuffle_95: at least half of gauges with >= 60 years
   id: western-gauges-hurst
-  last_run: '2026-12-15T18:54:33+00:00'
+  last_run: '2026-12-16T18:50:45+00:00'
   result:
     gauges_meeting_both: 3
     median_H: 0.622
     n_gauges: 19
     pass: false
+    snapshot: canon/snapshots/results/hurst-phenomenon.json
+  runner: canon/checks/hurst_phenomenon.py
+- data:
+    adapter: usgs-nwis
+    method: median DFA H across gauges vs pooled shuffles
+  expect:
+    median_H_above_shuffled_median_95: true
+  id: western-gauges-hurst-pooled
+  last_run: '2026-12-16T18:50:45+00:00'
+  result:
+    gauges_H_above_half: 19
+    median_H: 0.622
+    pass: true
+    shuffled_count_above_half_95: 17
+    shuffled_median_95: 0.597
     snapshot: canon/snapshots/results/hurst-phenomenon.json
   runner: canon/checks/hurst_phenomenon.py
 contributors:
@@ -116,3 +131,15 @@ cannot tell 0.62 from chance at any one river (shuffled copies reach about
 0.70), so a fairer test would pool rivers or use a method with less
 small-sample bias. That is a new test to write down first, not a reason to
 change this one.
+
+## Pooled test (2026-12-16): passes
+
+Written down before it ran (spec 033): does the median exponent across all
+19 rivers beat the median from shuffled copies of every river? It does:
+0.62 against a 95% bar of 0.60. And all 19 rivers sit above 0.5, where
+shuffled data reaches at most 17 at the 95% level. The per-river test failed
+for lack of power; pooled, the clustering Hurst described shows up.
+
+Caveat: rivers in the same region share weather, so these are not 19
+independent confirmations. The test removes clustering in time within each
+river, which is what the pattern is about, and nothing more.
