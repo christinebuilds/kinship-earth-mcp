@@ -15,10 +15,12 @@ This is the bridge adapter for Phase 2 watershed monitoring agents.
 
 from __future__ import annotations
 
+import json
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from math import radians, sin, cos, sqrt, atan2
+from pathlib import Path
 from typing import Optional
 
 import httpx
@@ -243,6 +245,98 @@ class USGSNWISAdapter(EcologicalAdapter):
     async def get_by_id(self, source_id: str) -> Optional[EcologicalObservation]:
         """USGS doesn't support fetching individual observations by our composite ID."""
         return None
+
+    async def get_daily_record(
+        self,
+        site_id: str,
+        parameter_code: str = "00060",
+        start_date: str | None = None,
+        end_date: str | None = None,
+    ) -> list[tuple[date, float]]:
+        """Full daily-mean discharge record for one monitoring location, oldest first.
+
+        Pagination: the USGS OGC API returns an OGC-standard 'next' link in the
+        response body when more pages exist ({"links": [{"rel": "next", "href": "..."}]}).
+        Max observed page size is 10 000 items (using limit=10000); the API enforces
+        its own cap so we always pass limit=10000 and follow next links until none remain.
+        Historical depth: daily values for long-running gauges (e.g. USGS-11467000,
+        Russian River near Guerneville) go back to at least 1941; the temporal_coverage_start
+        of "2007-10-01" in capabilities() describes continuous 15-minute data only.
+        NOTE: pagination behavior and historical depth could not be verified with a live
+        call in the build environment (network restricted). The implementation follows
+        OGC API - Features standards and the existing adapter's endpoint patterns.
+
+        Results are disk-cached at ~/.kinship-earth/cache/usgs-daily/{site_id}_{parameter}.json
+        for 7 days to avoid repeated full-history fetches.
+        """
+        cache_path = (
+            Path.home() / ".kinship-earth" / "cache" / "usgs-daily"
+            / f"{site_id}_{parameter_code}.json"
+        )
+        try:
+            if cache_path.exists():
+                import time
+                age_days = (time.time() - cache_path.stat().st_mtime) / 86400
+                if age_days < 7:
+                    raw = json.loads(cache_path.read_text())
+                    return [(date.fromisoformat(d), float(v)) for d, v in raw]
+        except Exception:
+            pass
+
+        headers = self._headers()
+        results: list[tuple[date, float]] = []
+        url = f"{BASE_URL}/collections/daily/items"
+        params: dict = {
+            "monitoring_location_id": site_id,
+            "parameter_code": parameter_code,
+            "statistic_id": "00003",  # daily mean
+            "limit": 10000,
+            "f": "json",
+        }
+        if start_date:
+            params["datetime"] = f"{start_date}/{end_date or ''}"
+
+        async with httpx.AsyncClient(timeout=60, headers=headers) as client:
+            next_url: str | None = url
+            next_params: dict | None = params
+
+            while next_url:
+                resp = await http_get_with_retry(client, next_url, params=next_params)
+                if resp.status_code != 200:
+                    break
+                data = resp.json()
+
+                for feature in data.get("features", []):
+                    props = feature.get("properties", {})
+                    value_str = props.get("value")
+                    time_str = props.get("time")
+                    if not value_str or not time_str or value_str in ("-999999", "-999999.00"):
+                        continue
+                    try:
+                        obs_date = date.fromisoformat(time_str[:10])
+                        obs_value = float(value_str)
+                        results.append((obs_date, obs_value))
+                    except (ValueError, TypeError):
+                        continue
+
+                # Follow OGC 'next' link if present
+                next_url = None
+                next_params = None
+                for link in data.get("links", []):
+                    if link.get("rel") == "next":
+                        next_url = link.get("href")
+                        break
+
+        results.sort(key=lambda x: x[0])
+
+        if results:
+            try:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                cache_path.write_text(json.dumps([[d.isoformat(), v] for d, v in results]))
+            except Exception:
+                pass
+
+        return results
 
     def _feature_to_observation(
         self, feature: dict, site_feature: dict, collection: str

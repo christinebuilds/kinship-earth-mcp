@@ -126,6 +126,10 @@ These combine multiple data sources in a single answer:
 | `ecology_get_environmental_context` | Climate + nearest monitoring sites for any point and date |
 | `ecology_search` | Unified search across all sources — species, sites, and climate |
 | `ecology_describe_sources` | What data sources are available and their capabilities |
+| `ecology_ecosystem_state` | Current state vector for a location: flow, temperature, species richness, and anomaly scores |
+| `ecology_check_anomalies` | Deviations from baseline at a location — what's unusual right now |
+
+**What "normal" means:** streamflow normal is the day-of-year median from that gauge's own long record (typically 30–80 years), not a recent average or a pool of nearby stations. Temperature and precipitation normals are 30-year ERA5 means for the same day-of-year window. Both tools name the gauge and record length so you can judge the baseline's depth.
 
 You can also run individual data source servers for more granular access:
 

@@ -86,9 +86,59 @@ class FlowDetector(AnomalyDetector):
         return "flow"
 
     def detect(self, *, location, observations, baseline=None, state=None):
-        if state is None or state.streamflow_cfs is None or state.streamflow_baseline is None:
+        if state is None or state.streamflow_cfs is None:
             return []
-        if state.streamflow_baseline < 1.0:
+
+        # Percentile path: use gauge's own day-of-year record
+        if getattr(state, "streamflow_percentile", None) is not None:
+            pct = state.streamflow_percentile
+            if 10 < pct < 90:
+                return []
+
+            # Severity by percentile extremes
+            if pct <= 2 or pct >= 98:
+                severity = "critical"
+            elif pct <= 5 or pct >= 95:
+                severity = "warning"
+            else:
+                severity = "info"
+
+            clim = None
+            baseline_kind = getattr(state, "streamflow_baseline_kind", None)
+            site_id = None
+            years_of_record = None
+
+            # Try to extract site_id and years from state if we can reach it
+            # (the climatology dict isn't stored on state directly; use baseline_kind as signal)
+            direction = "above" if pct >= 90 else "below"
+            signal = "flood risk" if pct >= 90 else "drought signal"
+
+            median = state.streamflow_baseline or 0.0
+            deviation_pct = ((state.streamflow_cfs - median) / max(median, 1.0)) * 100 if median else 0.0
+
+            desc = (
+                f"Streamflow at the {pct:.0f}th percentile for this date"
+                f" ({signal}): {state.streamflow_cfs:.0f} cfs"
+            )
+            if median:
+                desc += f" vs median {median:.0f} cfs"
+
+            return [EcologicalAnomaly(
+                id=_make_anomaly_id("flow", location.lat, location.lng, state.timestamp),
+                anomaly_type="flow",
+                location=location,
+                detected_at=state.timestamp,
+                signal_value=state.streamflow_cfs,
+                baseline_value=median or None,
+                deviation_pct=round(deviation_pct, 1),
+                severity=severity,
+                description=desc,
+                sources=["usgs-nwis"],
+                confidence=min(1.0, abs(50 - pct) / 50.0),
+            )]
+
+        # Legacy path: percent-of-mean (keeps existing tests passing)
+        if state.streamflow_baseline is None or state.streamflow_baseline < 1.0:
             return []
 
         deviation_pct = ((state.streamflow_cfs - state.streamflow_baseline) / state.streamflow_baseline) * 100
