@@ -169,6 +169,22 @@ checks:
         theil_sen_days_per_decade: -1.44
     snapshot: canon/snapshots/results/snowmelt-timing-west.json
   runner: canon/checks/snowmelt_timing_west.py
+- data:
+    adapter: usgs-nwis
+    method: moving-block bootstrap, 5- and 10-year blocks
+  expect:
+    of_previously_significant: 6
+    still_significant_at_least: 4
+  id: ct-trend-block-bootstrap
+  last_run: '2026-12-17T18:50:19+00:00'
+  result:
+    n_gauges: 13
+    negative_point_estimates: 13
+    pass: true
+    previously_significant: 6
+    snapshot: canon/snapshots/results/snowmelt-timing-block.json
+    still_significant: 6
+  runner: canon/checks/snowmelt_timing_block.py
 contributors:
 - christinesu
 edges:
@@ -264,6 +280,18 @@ Colorado, Washington and Utah, were chosen and the expectation written down
 (earlier at 5 or more of 8) before any data were read. All eight moved
 earlier since 1950, by 0.6 to 2.6 days per decade, and at five of them the
 95% interval excludes no change. Across both checks: 13 of 13 gauges earlier.
+
+## Allowing for clustered years (2026-12-17)
+
+River flow volume clusters in wet and dry runs (the Hurst node, pooled
+test). If timing clustered too, the trend intervals here would be too
+narrow. Written down first: rebuild each record from 5-year blocks and see
+whether the six gauges that were clear stay clear. All six did, and all 13
+trends stay negative. Timing itself turned out slightly anti-persistent
+(an early-melt year tends to be followed by a later one; median
+year-to-year correlation of the leftovers −0.2), so block intervals came out
+about 20% narrower, not wider. The original intervals were, if anything,
+cautious.
 
 ## What it means downstream
 

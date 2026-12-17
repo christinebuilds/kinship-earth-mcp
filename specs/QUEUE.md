@@ -48,6 +48,7 @@
 | 31 | `031-budyko-water-balance-node.md` | done | 2026-12-14 | 2026-12-14 | New node, check FAILED as pre-registered: 18/20 inside limits, but curve R² < 0 (point ERA5 likely misses mountain precipitation). Retest needs basin-average P (PRISM/Daymet) |
 | 32 | `032-hurst-phenomenon-node.md` | done | 2026-12-15 | 2026-12-15 | New node, check FAILED as pre-registered: 3/19 rivers above their shuffle bar. Not counted: all 19 have H > 0.5 (median 0.62); per-river DFA is low-powered at ~100 years |
 | 33 | `033-hurst-pooled-test.md` | done | 2026-12-16 | 2026-12-16 | Pooled Hurst test passes: median H 0.62 vs shuffled 95% 0.60; 19/19 above 0.5 vs shuffled 95% of 17 |
+| 34 | `034-snowmelt-trend-block-bootstrap.md` | done | 2026-12-17 | 2026-12-17 | Block bootstrap: 6/6 still exclude zero; 13/13 negative. Timing residuals anti-persistent (lag-1 −0.2), so intervals ~20% narrower; original intervals were cautious |
 | 20 | `020-canon-mcp-tools.md` | done | 2026-11-24 | 2026-11-25 | Five canon tools + ecology_memory_recall(pattern=...); 15 tests. Fully offline |
 | 21 | `021-canon-ci-and-contributing.md` | blocked | 2026-11-26 | | Parts 1–2 done 2026-11-26: tools/canon_ci.py, docs/CONTRIBUTING-canon.md, 6 tests. Part 3 (workflow files, incl. the approved CI split that unsticks PR #17) needs a session allowed to edit .github/workflows |
 

@@ -1,0 +1,299 @@
+{
+  "run_at": "2026-12-17T18:50:19+00:00",
+  "expect": ">= 4 of the 6 previously-significant gauges still exclude zero with 5-year blocks (spec 034)",
+  "previously_significant": 6,
+  "still_significant": 6,
+  "negative_point_estimates": 13,
+  "n_gauges": 13,
+  "pass": true,
+  "per_gauge": {
+    "USGS-11264500": {
+      "name": "Merced R at Happy Isles",
+      "n_years": 77,
+      "ols_days_per_decade": -1.59,
+      "iid_ci95": [
+        -3.22,
+        -0.01
+      ],
+      "block1_ci95": [
+        -2.85,
+        -0.16
+      ],
+      "block5_ci95": [
+        -2.62,
+        -0.51
+      ],
+      "block10_ci95": [
+        -2.46,
+        -0.63
+      ],
+      "block5_excludes_zero": true
+    },
+    "USGS-11266500": {
+      "name": "Merced R at Pohono Bridge",
+      "n_years": 77,
+      "ols_days_per_decade": -1.39,
+      "iid_ci95": [
+        -3.03,
+        0.34
+      ],
+      "block1_ci95": [
+        -2.75,
+        0.12
+      ],
+      "block5_ci95": [
+        -2.39,
+        -0.34
+      ],
+      "block10_ci95": [
+        -2.31,
+        -0.42
+      ],
+      "block5_excludes_zero": true
+    },
+    "USGS-11237500": {
+      "name": "Pitman Creek",
+      "n_years": 76,
+      "ols_days_per_decade": -1.04,
+      "iid_ci95": [
+        -3.12,
+        1.25
+      ],
+      "block1_ci95": [
+        -2.81,
+        0.97
+      ],
+      "block5_ci95": [
+        -2.39,
+        0.43
+      ],
+      "block10_ci95": [
+        -2.22,
+        0.26
+      ],
+      "block5_excludes_zero": false
+    },
+    "USGS-11315000": {
+      "name": "Cole Creek",
+      "n_years": 76,
+      "ols_days_per_decade": -1.25,
+      "iid_ci95": [
+        -3.57,
+        1.11
+      ],
+      "block1_ci95": [
+        -3.29,
+        1.02
+      ],
+      "block5_ci95": [
+        -2.77,
+        0.36
+      ],
+      "block10_ci95": [
+        -2.63,
+        0.26
+      ],
+      "block5_excludes_zero": false
+    },
+    "USGS-10336676": {
+      "name": "Ward Creek (Tahoe)",
+      "n_years": 54,
+      "ols_days_per_decade": -1.91,
+      "iid_ci95": [
+        -5.46,
+        1.71
+      ],
+      "block1_ci95": [
+        -5.34,
+        1.52
+      ],
+      "block5_ci95": [
+        -5.14,
+        1.15
+      ],
+      "block10_ci95": [
+        -4.83,
+        1.22
+      ],
+      "block5_excludes_zero": false
+    },
+    "USGS-12358500": {
+      "name": "MF Flathead (MT)",
+      "n_years": 77,
+      "ols_days_per_decade": -1.61,
+      "iid_ci95": [
+        -2.95,
+        -0.31
+      ],
+      "block1_ci95": [
+        -2.93,
+        -0.24
+      ],
+      "block5_ci95": [
+        -2.78,
+        -0.41
+      ],
+      "block10_ci95": [
+        -2.62,
+        -0.47
+      ],
+      "block5_excludes_zero": true
+    },
+    "USGS-06191500": {
+      "name": "Yellowstone (MT)",
+      "n_years": 77,
+      "ols_days_per_decade": -1.25,
+      "iid_ci95": [
+        -2.08,
+        -0.39
+      ],
+      "block1_ci95": [
+        -2.22,
+        -0.21
+      ],
+      "block5_ci95": [
+        -2.0,
+        -0.48
+      ],
+      "block10_ci95": [
+        -1.89,
+        -0.59
+      ],
+      "block5_excludes_zero": true
+    },
+    "USGS-13185000": {
+      "name": "Boise (ID)",
+      "n_years": 77,
+      "ols_days_per_decade": -1.63,
+      "iid_ci95": [
+        -2.48,
+        -0.76
+      ],
+      "block1_ci95": [
+        -2.61,
+        -0.67
+      ],
+      "block5_ci95": [
+        -2.41,
+        -0.81
+      ],
+      "block10_ci95": [
+        -2.2,
+        -0.94
+      ],
+      "block5_excludes_zero": true
+    },
+    "USGS-13317000": {
+      "name": "Salmon (ID)",
+      "n_years": 77,
+      "ols_days_per_decade": -1.45,
+      "iid_ci95": [
+        -2.3,
+        -0.57
+      ],
+      "block1_ci95": [
+        -2.48,
+        -0.42
+      ],
+      "block5_ci95": [
+        -2.31,
+        -0.59
+      ],
+      "block10_ci95": [
+        -2.12,
+        -0.7
+      ],
+      "block5_excludes_zero": true
+    },
+    "USGS-09361500": {
+      "name": "Animas (CO)",
+      "n_years": 77,
+      "ols_days_per_decade": -1.02,
+      "iid_ci95": [
+        -2.65,
+        0.4
+      ],
+      "block1_ci95": [
+        -2.33,
+        0.36
+      ],
+      "block5_ci95": [
+        -2.07,
+        0.07
+      ],
+      "block10_ci95": [
+        -2.16,
+        0.14
+      ],
+      "block5_excludes_zero": false
+    },
+    "USGS-09112500": {
+      "name": "East River (CO)",
+      "n_years": 77,
+      "ols_days_per_decade": -1.25,
+      "iid_ci95": [
+        -2.64,
+        0.1
+      ],
+      "block1_ci95": [
+        -2.49,
+        -0.01
+      ],
+      "block5_ci95": [
+        -2.25,
+        -0.23
+      ],
+      "block10_ci95": [
+        -2.24,
+        -0.22
+      ],
+      "block5_excludes_zero": true
+    },
+    "USGS-12451000": {
+      "name": "Stehekin (WA)",
+      "n_years": 77,
+      "ols_days_per_decade": -2.84,
+      "iid_ci95": [
+        -4.23,
+        -1.51
+      ],
+      "block1_ci95": [
+        -4.2,
+        -1.43
+      ],
+      "block5_ci95": [
+        -4.29,
+        -1.56
+      ],
+      "block10_ci95": [
+        -4.07,
+        -1.45
+      ],
+      "block5_excludes_zero": true
+    },
+    "USGS-10128500": {
+      "name": "Weber (UT)",
+      "n_years": 77,
+      "ols_days_per_decade": -0.94,
+      "iid_ci95": [
+        -1.91,
+        0.07
+      ],
+      "block1_ci95": [
+        -2.06,
+        0.19
+      ],
+      "block5_ci95": [
+        -1.8,
+        -0.04
+      ],
+      "block10_ci95": [
+        -1.64,
+        -0.24
+      ],
+      "block5_excludes_zero": true
+    }
+  },
+  "median_widening_block5_vs_block1": 0.8,
+  "note": "iid_ci95 is the original pairs bootstrap (spec 025/027); block1_ci95 is the same residual method as the block intervals with independent years, the fair comparison."
+}
