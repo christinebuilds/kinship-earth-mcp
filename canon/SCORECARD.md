@@ -10,6 +10,7 @@ alone leaves it at `conjecture`.
 | Pattern | Status | Check | Last result | Met by | Run |
 |---|---|---|---|---|---|
 | Streamflow recession law | supported | `usgs-recession` | pass | 5 of 5 gauges | 2026-11-30 |
+| Baseflow index is a basin trait | conjecture | `western-gauges-bfi-stability` | pass | – | 2026-12-18 |
 | Catchment water balance follows dryness | conjecture | `western-gauges-budyko` | fail | – | 2026-12-14 |
 | Earlier melt, lower late-summer flow | conjecture | `sierra-ct-latesummer-oos` | pass | 5 of 5 gauges | 2026-12-03 |
 |  |  | `west-ct-latesummer-oos` | pass | 7 of 8 gauges | 2026-12-08 |
@@ -22,4 +23,4 @@ alone leaves it at `conjecture`.
 |  |  | `western-gauges-hurst-pooled` | pass | – | 2026-12-16 |
 | Taylor's power law | conjecture | `neon-landbird-tpl` | not run yet | – | – |
 
-**6 patterns, 12 checks:** 9 pass, 2 fail, 1 not run yet.
+**7 patterns, 13 checks:** 10 pass, 2 fail, 1 not run yet.

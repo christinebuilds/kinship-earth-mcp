@@ -1,0 +1,136 @@
+{
+  "run_at": "2026-12-18T18:50:29+00:00",
+  "expect": "ICC(1) of annual BFI >= 0.6 and split-half Spearman >= 0.8 (spec 035)",
+  "n_gauges": 21,
+  "icc": 0.857,
+  "split_half_spearman": 0.988,
+  "pass": true,
+  "per_gauge": {
+    "USGS-11467200": {
+      "name": "Austin Creek (CA)",
+      "n_years": 30,
+      "mean_bfi": 0.245,
+      "sd_bfi": 0.043
+    },
+    "USGS-11477000": {
+      "name": "Eel at Scotia (CA)",
+      "n_years": 114,
+      "mean_bfi": 0.34,
+      "sd_bfi": 0.049
+    },
+    "USGS-11264500": {
+      "name": "Merced, Happy Isles (CA)",
+      "n_years": 111,
+      "mean_bfi": 0.501,
+      "sd_bfi": 0.032
+    },
+    "USGS-11266500": {
+      "name": "Merced, Pohono (CA)",
+      "n_years": 110,
+      "mean_bfi": 0.526,
+      "sd_bfi": 0.031
+    },
+    "USGS-11237500": {
+      "name": "Pitman Creek (CA)",
+      "n_years": 97,
+      "mean_bfi": 0.46,
+      "sd_bfi": 0.043
+    },
+    "USGS-11315000": {
+      "name": "Cole Creek (CA)",
+      "n_years": 97,
+      "mean_bfi": 0.418,
+      "sd_bfi": 0.04
+    },
+    "USGS-10336676": {
+      "name": "Ward Creek (CA)",
+      "n_years": 54,
+      "mean_bfi": 0.498,
+      "sd_bfi": 0.042
+    },
+    "USGS-12358500": {
+      "name": "MF Flathead (MT)",
+      "n_years": 87,
+      "mean_bfi": 0.572,
+      "sd_bfi": 0.032
+    },
+    "USGS-06191500": {
+      "name": "Yellowstone (MT)",
+      "n_years": 120,
+      "mean_bfi": 0.668,
+      "sd_bfi": 0.036
+    },
+    "USGS-13185000": {
+      "name": "Boise (ID)",
+      "n_years": 115,
+      "mean_bfi": 0.631,
+      "sd_bfi": 0.036
+    },
+    "USGS-13317000": {
+      "name": "Salmon (ID)",
+      "n_years": 114,
+      "mean_bfi": 0.64,
+      "sd_bfi": 0.038
+    },
+    "USGS-09361500": {
+      "name": "Animas (CO)",
+      "n_years": 114,
+      "mean_bfi": 0.601,
+      "sd_bfi": 0.035
+    },
+    "USGS-09112500": {
+      "name": "East River (CO)",
+      "n_years": 104,
+      "mean_bfi": 0.584,
+      "sd_bfi": 0.034
+    },
+    "USGS-12451000": {
+      "name": "Stehekin (WA)",
+      "n_years": 103,
+      "mean_bfi": 0.604,
+      "sd_bfi": 0.029
+    },
+    "USGS-10128500": {
+      "name": "Weber (UT)",
+      "n_years": 122,
+      "mean_bfi": 0.582,
+      "sd_bfi": 0.041
+    },
+    "USGS-11335000": {
+      "name": "Cosumnes (CA)",
+      "n_years": 119,
+      "mean_bfi": 0.488,
+      "sd_bfi": 0.071
+    },
+    "USGS-11413000": {
+      "name": "N Yuba (CA)",
+      "n_years": 95,
+      "mean_bfi": 0.616,
+      "sd_bfi": 0.059
+    },
+    "USGS-12134500": {
+      "name": "Skykomish (WA)",
+      "n_years": 98,
+      "mean_bfi": 0.526,
+      "sd_bfi": 0.04
+    },
+    "USGS-12167000": {
+      "name": "NF Stillaguamish (WA)",
+      "n_years": 98,
+      "mean_bfi": 0.488,
+      "sd_bfi": 0.041
+    },
+    "USGS-14222500": {
+      "name": "EF Lewis (WA)",
+      "n_years": 97,
+      "mean_bfi": 0.458,
+      "sd_bfi": 0.037
+    },
+    "USGS-14113000": {
+      "name": "Klickitat (WA)",
+      "n_years": 100,
+      "mean_bfi": 0.757,
+      "sd_bfi": 0.051
+    }
+  }
+}

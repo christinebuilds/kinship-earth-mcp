@@ -49,6 +49,7 @@
 | 32 | `032-hurst-phenomenon-node.md` | done | 2026-12-15 | 2026-12-15 | New node, check FAILED as pre-registered: 3/19 rivers above their shuffle bar. Not counted: all 19 have H > 0.5 (median 0.62); per-river DFA is low-powered at ~100 years |
 | 33 | `033-hurst-pooled-test.md` | done | 2026-12-16 | 2026-12-16 | Pooled Hurst test passes: median H 0.62 vs shuffled 95% 0.60; 19/19 above 0.5 vs shuffled 95% of 17 |
 | 34 | `034-snowmelt-trend-block-bootstrap.md` | done | 2026-12-17 | 2026-12-17 | Block bootstrap: 6/6 still exclude zero; 13/13 negative. Timing residuals anti-persistent (lag-1 −0.2), so intervals ~20% narrower; original intervals were cautious |
+| 35 | `035-baseflow-index-basin-trait.md` | done | 2026-12-18 | 2026-12-18 | Baseflow index node: ICC 0.86, split-half rank r 0.99 across 21 gauges, PASS. BFI 0.25 (Austin Creek) to 0.76 (Klickitat) |
 | 20 | `020-canon-mcp-tools.md` | done | 2026-11-24 | 2026-11-25 | Five canon tools + ecology_memory_recall(pattern=...); 15 tests. Fully offline |
 | 21 | `021-canon-ci-and-contributing.md` | blocked | 2026-11-26 | | Parts 1–2 done 2026-11-26: tools/canon_ci.py, docs/CONTRIBUTING-canon.md, 6 tests. Part 3 (workflow files, incl. the approved CI split that unsticks PR #17) needs a session allowed to edit .github/workflows |
 
@@ -64,7 +65,7 @@
 
 - **Specs ready:** 0, plus 3 blocked on network access
 - **Specs queued (need writing):** 3
-- **Specs done:** 16
+- **Specs done:** 17
 - **Buffer:** 0 ready. 016, 018, 019 blocked on hosts or the NEON token; 021 part 3 needs workflow-edit permission; 023 proposed
 
 > When buffer drops to 2 or fewer, the next interactive session should prioritize writing more specs.

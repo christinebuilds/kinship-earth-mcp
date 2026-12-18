@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-17 by Claude (runner wake 30)_
+_Last updated: 2026-12-18 by Claude (runner wake 31)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -58,7 +58,10 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    Spec 032: Hurst node, check FAILED (3/19); all 19 H > 0.5, noted not
    counted. Spec 033 pooled test PASSES. Spec 034: snowmelt trends survive
    a block bootstrap (6/6); timing is anti-persistent, unlike volume.
-   Next: write the next pattern spec (USGS + ERA5 archive only). Scorecard page done: canon/SCORECARD.md
+   Spec 035: baseflow index is a basin trait, PASS (ICC 0.86, split-half
+   rank r 0.99, 21 gauges). Next: a spec testing whether high-BFI rivers
+   lose less late-summer flow after early melt (the node's open question;
+   USGS + ERA5 only). Scorecard page done: canon/SCORECARD.md
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
@@ -95,6 +98,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-18 — Spec 035: baseflow index is a steady river trait (ICC 0.86), PASS
 - 2026-12-17 — Spec 034: snowmelt trends robust to clustered years (6/6)
 - 2026-12-16 — Spec 033: pooled Hurst test passes (19/19 rivers H > 0.5)
 - 2026-12-15 — Spec 032: Hurst node; check failed (3/19), reported as failed
