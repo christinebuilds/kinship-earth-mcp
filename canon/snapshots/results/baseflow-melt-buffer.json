@@ -1,0 +1,105 @@
+{
+  "run_at": "2026-12-21T18:49:34+00:00",
+  "expect": "Spearman(BFI, melt sensitivity) < 0 and one-sided permutation p < 0.05 (spec 036)",
+  "n_gauges": 19,
+  "spearman": -0.304,
+  "p_one_sided": 0.1025,
+  "pass": false,
+  "per_gauge": {
+    "USGS-11264500": {
+      "name": "Merced R at Happy Isles",
+      "sensitivity": 0.1105,
+      "bfi": 0.501
+    },
+    "USGS-11266500": {
+      "name": "Merced R at Pohono Bridge",
+      "sensitivity": 0.0811,
+      "bfi": 0.526
+    },
+    "USGS-11237500": {
+      "name": "Pitman Creek",
+      "sensitivity": 0.1062,
+      "bfi": 0.46
+    },
+    "USGS-11315000": {
+      "name": "Cole Creek",
+      "sensitivity": 0.0109,
+      "bfi": 0.418
+    },
+    "USGS-10336676": {
+      "name": "Ward Creek (Tahoe)",
+      "sensitivity": 0.023,
+      "bfi": 0.498
+    },
+    "USGS-12358500": {
+      "name": "MF Flathead (MT)",
+      "sensitivity": 0.0763,
+      "bfi": 0.572
+    },
+    "USGS-06191500": {
+      "name": "Yellowstone (MT)",
+      "sensitivity": 0.0938,
+      "bfi": 0.668
+    },
+    "USGS-13185000": {
+      "name": "Boise (ID)",
+      "sensitivity": 0.0573,
+      "bfi": 0.631
+    },
+    "USGS-13317000": {
+      "name": "Salmon (ID)",
+      "sensitivity": 0.0523,
+      "bfi": 0.64
+    },
+    "USGS-09361500": {
+      "name": "Animas (CO)",
+      "sensitivity": 0.1662,
+      "bfi": 0.601
+    },
+    "USGS-09112500": {
+      "name": "East River (CO)",
+      "sensitivity": 0.1433,
+      "bfi": 0.584
+    },
+    "USGS-12451000": {
+      "name": "Stehekin (WA)",
+      "sensitivity": 0.0664,
+      "bfi": 0.604
+    },
+    "USGS-10128500": {
+      "name": "Weber (UT)",
+      "sensitivity": 0.1197,
+      "bfi": 0.582
+    },
+    "USGS-11335000": {
+      "name": "Cosumnes (CA)",
+      "sensitivity": 0.1602,
+      "bfi": 0.488
+    },
+    "USGS-11413000": {
+      "name": "N Yuba (CA)",
+      "sensitivity": 0.0473,
+      "bfi": 0.616
+    },
+    "USGS-12134500": {
+      "name": "Skykomish (WA)",
+      "sensitivity": 0.1087,
+      "bfi": 0.526
+    },
+    "USGS-12167000": {
+      "name": "NF Stillaguamish (WA)",
+      "sensitivity": 0.1487,
+      "bfi": 0.488
+    },
+    "USGS-14222500": {
+      "name": "EF Lewis (WA)",
+      "sensitivity": 0.1772,
+      "bfi": 0.458
+    },
+    "USGS-14113000": {
+      "name": "Klickitat (WA)",
+      "sensitivity": 0.0331,
+      "bfi": 0.757
+    }
+  }
+}

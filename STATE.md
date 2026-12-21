@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-18 by Claude (runner wake 31)_
+_Last updated: 2026-12-21 by Claude (runner wake 32)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -59,9 +59,10 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    counted. Spec 033 pooled test PASSES. Spec 034: snowmelt trends survive
    a block bootstrap (6/6); timing is anti-persistent, unlike volume.
    Spec 035: baseflow index is a basin trait, PASS (ICC 0.86, split-half
-   rank r 0.99, 21 gauges). Next: a spec testing whether high-BFI rivers
-   lose less late-summer flow after early melt (the node's open question;
-   USGS + ERA5 only). Scorecard page done: canon/SCORECARD.md
+   rank r 0.99, 21 gauges). Spec 036: does high BFI soften early melt?
+   Right direction (rho −0.30) but p = 0.10: FAIL, recorded. Next: write
+   the next pattern spec (USGS + ERA5 only); candidates on the stub list:
+   summer-low-flow-timing, spring-snowmelt-warming. Scorecard page done: canon/SCORECARD.md
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
@@ -98,6 +99,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-21 — Spec 036: baseflow buffering of early melt, right direction, not significant (FAIL)
 - 2026-12-18 — Spec 035: baseflow index is a steady river trait (ICC 0.86), PASS
 - 2026-12-17 — Spec 034: snowmelt trends robust to clustered years (6/6)
 - 2026-12-16 — Spec 033: pooled Hurst test passes (19/19 rivers H > 0.5)

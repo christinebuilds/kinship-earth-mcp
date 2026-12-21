@@ -21,6 +21,21 @@ checks:
     snapshot: canon/snapshots/results/baseflow-index.json
     split_half_spearman: 0.988
   runner: canon/checks/baseflow_index.py
+- data:
+    adapter: usgs-nwis
+    method: Spearman of BFI vs melt-timing coefficient, permutation test
+  expect:
+    p_one_sided_below: 0.05
+    spearman_negative: true
+  id: bfi-buffers-melt-link
+  last_run: '2026-12-21T18:49:34+00:00'
+  result:
+    n_gauges: 19
+    p_one_sided: 0.1025
+    pass: false
+    snapshot: canon/snapshots/results/baseflow-melt-buffer.json
+    spearman: -0.304
+  runner: canon/checks/baseflow_melt_buffer.py
 contributors:
 - christinesu
 edges:
@@ -124,3 +139,14 @@ about 0.04 from year to year.
 
 Caveat: the filter is a convention, not a measurement of groundwater, and
 on snowmelt rivers some of the "slow" water is slow melt.
+
+## Does slow storage soften an early melt? (2026-12-21): not shown
+
+Written down before it ran (spec 036): across the 19 snowmelt rivers, do
+rivers with a higher index lose a smaller share of their late-summer flow
+when the melt comes early? Pass needed a negative rank correlation with
+p below 0.05. The direction came out as expected (−0.30: the Klickitat,
+Salmon and Boise, high-index rivers, are among the least sensitive), but
+p = 0.10, so the check fails and is recorded as a fail. With 19 rivers the
+test had little power; a fail here is weak evidence against the idea, not
+evidence for the opposite.
