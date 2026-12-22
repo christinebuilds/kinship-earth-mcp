@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-21 by Claude (runner wake 32)_
+_Last updated: 2026-12-22 by Claude (runner wake 33)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -60,9 +60,11 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    a block bootstrap (6/6); timing is anti-persistent, unlike volume.
    Spec 035: baseflow index is a basin trait, PASS (ICC 0.86, split-half
    rank r 0.99, 21 gauges). Spec 036: does high BFI soften early melt?
-   Right direction (rho −0.30) but p = 0.10: FAIL, recorded. Next: write
-   the next pattern spec (USGS + ERA5 only); candidates on the stub list:
-   summer-low-flow-timing, spring-snowmelt-warming. Scorecard page done: canon/SCORECARD.md
+   Right direction (rho −0.30) but p = 0.10: FAIL, recorded. Spec 037:
+   early melt, earlier low point: 9/19 (needed 10), FAIL, recorded; 16/19
+   lean that way; cold rivers' lows may fall under winter ice. Next: write
+   the next pattern spec (USGS + ERA5 only); candidate on the stub list:
+   spring-snowmelt-warming (ERA5 spring temperature vs melt timing). Scorecard page done: canon/SCORECARD.md
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
@@ -99,6 +101,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-22 — Spec 037: summer low-point timing, 9/19 gauges (needed 10), FAIL
 - 2026-12-21 — Spec 036: baseflow buffering of early melt, right direction, not significant (FAIL)
 - 2026-12-18 — Spec 035: baseflow index is a steady river trait (ICC 0.86), PASS
 - 2026-12-17 — Spec 034: snowmelt trends robust to clustered years (6/6)

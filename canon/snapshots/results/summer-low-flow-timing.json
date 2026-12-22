@@ -1,0 +1,181 @@
+{
+  "run_at": "2026-12-22T18:50:10+00:00",
+  "expect": "Spearman(CT, low-point date) > 0, one-sided p < 0.05 at >= 10 gauges (spec 037)",
+  "n_gauges": 19,
+  "gauges_meeting": 9,
+  "gauges_positive": 16,
+  "pass": false,
+  "per_gauge": {
+    "USGS-11264500": {
+      "n_years": 77,
+      "spearman": 0.154,
+      "p_one_sided": 0.092,
+      "meets": false,
+      "median_low_doy": 292,
+      "days_per_10_days_ct": 2.4,
+      "name": "Merced R at Happy Isles"
+    },
+    "USGS-11266500": {
+      "n_years": 77,
+      "spearman": 0.08,
+      "p_one_sided": 0.2399,
+      "meets": false,
+      "median_low_doy": 292,
+      "days_per_10_days_ct": 1.0,
+      "name": "Merced R at Pohono Bridge"
+    },
+    "USGS-11237500": {
+      "n_years": 75,
+      "spearman": 0.513,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "median_low_doy": 271,
+      "days_per_10_days_ct": 6.4,
+      "name": "Pitman Creek"
+    },
+    "USGS-11315000": {
+      "n_years": 75,
+      "spearman": 0.219,
+      "p_one_sided": 0.025,
+      "meets": true,
+      "median_low_doy": 262,
+      "days_per_10_days_ct": 2.3,
+      "name": "Cole Creek"
+    },
+    "USGS-10336676": {
+      "n_years": 54,
+      "spearman": 0.492,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "median_low_doy": 253,
+      "days_per_10_days_ct": 5.2,
+      "name": "Ward Creek (Tahoe)"
+    },
+    "USGS-12358500": {
+      "n_years": 77,
+      "spearman": -0.056,
+      "p_one_sided": 0.6842,
+      "meets": false,
+      "median_low_doy": 295,
+      "days_per_10_days_ct": -1.0,
+      "name": "MF Flathead (MT)"
+    },
+    "USGS-06191500": {
+      "n_years": 77,
+      "spearman": -0.085,
+      "p_one_sided": 0.7046,
+      "meets": false,
+      "median_low_doy": 331,
+      "days_per_10_days_ct": 0.0,
+      "name": "Yellowstone (MT)"
+    },
+    "USGS-13185000": {
+      "n_years": 77,
+      "spearman": 0.541,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "median_low_doy": 269,
+      "days_per_10_days_ct": 13.7,
+      "name": "Boise (ID)"
+    },
+    "USGS-13317000": {
+      "n_years": 77,
+      "spearman": 0.512,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "median_low_doy": 264,
+      "days_per_10_days_ct": 10.4,
+      "name": "Salmon (ID)"
+    },
+    "USGS-09361500": {
+      "n_years": 77,
+      "spearman": 0.176,
+      "p_one_sided": 0.077,
+      "meets": false,
+      "median_low_doy": 318,
+      "days_per_10_days_ct": 0.8,
+      "name": "Animas (CO)"
+    },
+    "USGS-09112500": {
+      "n_years": 77,
+      "spearman": 0.415,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "median_low_doy": 300,
+      "days_per_10_days_ct": 8.7,
+      "name": "East River (CO)"
+    },
+    "USGS-12451000": {
+      "n_years": 77,
+      "spearman": 0.125,
+      "p_one_sided": 0.1389,
+      "meets": false,
+      "median_low_doy": 294,
+      "days_per_10_days_ct": 1.5,
+      "name": "Stehekin (WA)"
+    },
+    "USGS-10128500": {
+      "n_years": 77,
+      "spearman": 0.227,
+      "p_one_sided": 0.0225,
+      "meets": true,
+      "median_low_doy": 321,
+      "days_per_10_days_ct": 2.2,
+      "name": "Weber (UT)"
+    },
+    "USGS-11335000": {
+      "n_years": 77,
+      "spearman": 0.22,
+      "p_one_sided": 0.027,
+      "meets": true,
+      "median_low_doy": 258,
+      "days_per_10_days_ct": 2.9,
+      "name": "Cosumnes (CA)"
+    },
+    "USGS-11413000": {
+      "n_years": 77,
+      "spearman": 0.266,
+      "p_one_sided": 0.0115,
+      "meets": true,
+      "median_low_doy": 279,
+      "days_per_10_days_ct": 3.9,
+      "name": "N Yuba (CA)"
+    },
+    "USGS-12134500": {
+      "n_years": 77,
+      "spearman": 0.152,
+      "p_one_sided": 0.0845,
+      "meets": false,
+      "median_low_doy": 264,
+      "days_per_10_days_ct": 1.8,
+      "name": "Skykomish (WA)"
+    },
+    "USGS-12167000": {
+      "n_years": 77,
+      "spearman": 0.089,
+      "p_one_sided": 0.2384,
+      "meets": false,
+      "median_low_doy": 258,
+      "days_per_10_days_ct": 1.4,
+      "name": "NF Stillaguamish (WA)"
+    },
+    "USGS-14222500": {
+      "n_years": 77,
+      "spearman": -0.024,
+      "p_one_sided": 0.5557,
+      "meets": false,
+      "median_low_doy": 257,
+      "days_per_10_days_ct": -0.7,
+      "name": "EF Lewis (WA)"
+    },
+    "USGS-14113000": {
+      "n_years": 77,
+      "spearman": 0.088,
+      "p_one_sided": 0.2419,
+      "meets": false,
+      "median_low_doy": 280,
+      "days_per_10_days_ct": 1.9,
+      "name": "Klickitat (WA)"
+    }
+  }
+}

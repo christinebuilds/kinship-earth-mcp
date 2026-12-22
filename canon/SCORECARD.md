@@ -20,8 +20,9 @@ alone leaves it at `conjecture`.
 | Earlier snowmelt streamflow timing | conjecture | `sierra-ct-trend` | pass | 5 of 5 gauges | 2026-12-02 |
 |  |  | `west-ct-trend` | pass | 8 of 8 gauges | 2026-12-04 |
 |  |  | `ct-trend-block-bootstrap` | pass | – | 2026-12-17 |
+| Early melt, earlier summer low point | conjecture | `melt-gauges-lowflow-date` | fail | 9 of 19 gauges | 2026-12-22 |
 | Hurst phenomenon | conjecture | `western-gauges-hurst` | fail | 3 of 19 gauges | 2026-12-16 |
 |  |  | `western-gauges-hurst-pooled` | pass | – | 2026-12-16 |
 | Taylor's power law | conjecture | `neon-landbird-tpl` | not run yet | – | – |
 
-**7 patterns, 14 checks:** 10 pass, 3 fail, 1 not run yet.
+**8 patterns, 15 checks:** 10 pass, 4 fail, 1 not run yet.

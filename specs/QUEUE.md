@@ -51,6 +51,7 @@
 | 34 | `034-snowmelt-trend-block-bootstrap.md` | done | 2026-12-17 | 2026-12-17 | Block bootstrap: 6/6 still exclude zero; 13/13 negative. Timing residuals anti-persistent (lag-1 −0.2), so intervals ~20% narrower; original intervals were cautious |
 | 35 | `035-baseflow-index-basin-trait.md` | done | 2026-12-18 | 2026-12-18 | Baseflow index node: ICC 0.86, split-half rank r 0.99 across 21 gauges, PASS. BFI 0.25 (Austin Creek) to 0.76 (Klickitat) |
 | 36 | `036-baseflow-buffers-melt-link.md` | done | 2026-12-21 | 2026-12-21 | Does high BFI soften the early-melt effect? Spearman −0.30 (expected direction), p = 0.10, FAIL as pre-registered; n = 19, low power |
+| 37 | `037-summer-low-flow-timing.md` | done | 2026-12-22 | 2026-12-22 | Early melt, earlier low point: 9/19 gauges clear (needed 10), FAIL as pre-registered; 16/19 positive; Boise/Salmon 10–14 days per 10 days of melt timing |
 | 20 | `020-canon-mcp-tools.md` | done | 2026-11-24 | 2026-11-25 | Five canon tools + ecology_memory_recall(pattern=...); 15 tests. Fully offline |
 | 21 | `021-canon-ci-and-contributing.md` | blocked | 2026-11-26 | | Parts 1–2 done 2026-11-26: tools/canon_ci.py, docs/CONTRIBUTING-canon.md, 6 tests. Part 3 (workflow files, incl. the approved CI split that unsticks PR #17) needs a session allowed to edit .github/workflows |
 
@@ -66,7 +67,7 @@
 
 - **Specs ready:** 0, plus 3 blocked on network access
 - **Specs queued (need writing):** 3
-- **Specs done:** 18
+- **Specs done:** 19
 - **Buffer:** 0 ready. 016, 018, 019 blocked on hosts or the NEON token; 021 part 3 needs workflow-edit permission; 023 proposed
 
 > When buffer drops to 2 or fewer, the next interactive session should prioritize writing more specs.
