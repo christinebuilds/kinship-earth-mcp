@@ -52,7 +52,7 @@
 | 35 | `035-baseflow-index-basin-trait.md` | done | 2026-12-18 | 2026-12-18 | Baseflow index node: ICC 0.86, split-half rank r 0.99 across 21 gauges, PASS. BFI 0.25 (Austin Creek) to 0.76 (Klickitat) |
 | 36 | `036-baseflow-buffers-melt-link.md` | done | 2026-12-21 | 2026-12-21 | Does high BFI soften the early-melt effect? Spearman −0.30 (expected direction), p = 0.10, FAIL as pre-registered; n = 19, low power |
 | 37 | `037-summer-low-flow-timing.md` | done | 2026-12-22 | 2026-12-22 | Early melt, earlier low point: 9/19 gauges clear (needed 10), FAIL as pre-registered; 16/19 positive; Boise/Salmon 10–14 days per 10 days of melt timing |
-| 38 | `038-spring-warmth-melt-timing.md` | in_progress | 2026-12-23 | | Spec, runner and tests written; ERA5 temperature fetch hit Open-Meteo's rate limit (429). Run `canon/checks/spring_warmth_melt_timing.py --fetch` next wake, then write the node |
+| 38 | `038-spring-warmth-melt-timing.md` | in_progress | 2026-12-23 | | Spec, runner and tests written; ERA5 temperature fetch refused 2026-12-23 and 12-24: "Daily API request limit exceeded" on the first request of the day (limit likely shared on this network). Retry `canon/checks/spring_warmth_melt_timing.py --fetch` each wake; after 3 refusals ask Christine |
 | 20 | `020-canon-mcp-tools.md` | done | 2026-11-24 | 2026-11-25 | Five canon tools + ecology_memory_recall(pattern=...); 15 tests. Fully offline |
 | 21 | `021-canon-ci-and-contributing.md` | blocked | 2026-11-26 | | Parts 1–2 done 2026-11-26: tools/canon_ci.py, docs/CONTRIBUTING-canon.md, 6 tests. Part 3 (workflow files, incl. the approved CI split that unsticks PR #17) needs a session allowed to edit .github/workflows |
 

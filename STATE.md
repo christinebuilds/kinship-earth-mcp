@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-23 by Claude (runner wake 34)_
+_Last updated: 2026-12-24 by Claude (runner wake 35)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -64,7 +64,10 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    early melt, earlier low point: 9/19 (needed 10), FAIL, recorded; 16/19
    lean that way; cold rivers' lows may fall under winter ice. Spec 038
    (warmer springs, earlier melt) written with runner and tests, not run:
-   Open-Meteo returned 429 on 2026-12-23. Next wake: `uv run --package
+   Open-Meteo refused on 2026-12-23 and 12-24 ("Daily API request
+   limit exceeded" on the first request of the day; likely shared).
+   If refused a third time, file a Radar row (options: wait / drop the
+   test / another temperature source, which would need a new host). Next wake: `uv run --package
    kinship-orchestrator python canon/checks/spring_warmth_melt_timing.py
    --fetch` (19 gauges, retries built in; stop if still 429), then write
    canon/patterns/spring-snowmelt-warming.md with checks[0] id
@@ -106,6 +109,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-24 — Spec 038 run blocked again by Open-Meteo daily limit (no other work this wake)
 - 2026-12-23 — Spec 038 written (spring warmth vs melt timing); run waits on Open-Meteo rate limit
 - 2026-12-22 — Spec 037: summer low-point timing, 9/19 gauges (needed 10), FAIL
 - 2026-12-21 — Spec 036: baseflow buffering of early melt, right direction, not significant (FAIL)
