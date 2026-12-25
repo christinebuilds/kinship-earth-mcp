@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-24 by Claude (runner wake 35)_
+_Last updated: 2026-12-25 by Claude (runner wake 36)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -66,8 +66,10 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    (warmer springs, earlier melt) written with runner and tests, not run:
    Open-Meteo refused on 2026-12-23 and 12-24 ("Daily API request
    limit exceeded" on the first request of the day; likely shared).
-   If refused a third time, file a Radar row (options: wait / drop the
-   test / another temperature source, which would need a new host). Next wake: `uv run --package
+   Refused a third time 12-25; Radar `kinship-era5-daily-limit` asks
+   whether to keep retrying (recommended), drop it, or add a source.
+   Meanwhile: retry once per wake, then do USGS-only work (next pattern
+   spec from the river gauges alone). Next wake: `uv run --package
    kinship-orchestrator python canon/checks/spring_warmth_melt_timing.py
    --fetch` (19 gauges, retries built in; stop if still 429), then write
    canon/patterns/spring-snowmelt-warming.md with checks[0] id
@@ -76,6 +78,7 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
+- **ERA5 daily limit** (Radar `kinship-era5-daily-limit`): warm-spring test blocked 3 days.
 - **Bug #19 fix** (eBird times labeled UTC, off by 8 h): fixed with a failing
   test first; commit is on this branch and on local `fix/issue-19`. Pushing
   that branch and opening the PR was refused by this session's permission
@@ -109,6 +112,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-25 — Open-Meteo refused a third day; Radar question filed
 - 2026-12-24 — Spec 038 run blocked again by Open-Meteo daily limit (no other work this wake)
 - 2026-12-23 — Spec 038 written (spring warmth vs melt timing); run waits on Open-Meteo rate limit
 - 2026-12-22 — Spec 037: summer low-point timing, 9/19 gauges (needed 10), FAIL
