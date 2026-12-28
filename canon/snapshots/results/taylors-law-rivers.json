@@ -1,0 +1,162 @@
+{
+  "run_at": "2026-12-28T18:49:52+00:00",
+  "expect": "95% bootstrap CI of b inside [1, 2] and R^2 >= 0.8 (spec 039)",
+  "n_gauges": 21,
+  "b": 1.688,
+  "log10_a": -0.028,
+  "r2": 0.942,
+  "b_ci95": [
+    1.505,
+    1.865
+  ],
+  "pass": true,
+  "per_gauge": {
+    "USGS-11467200": {
+      "name": "Austin Creek (CA)",
+      "n_years": 30,
+      "mean_cfs": 162.53,
+      "var_cfs2": 6802.46,
+      "cv": 0.507
+    },
+    "USGS-11477000": {
+      "name": "Eel at Scotia (CA)",
+      "n_years": 114,
+      "mean_cfs": 7214.32,
+      "var_cfs2": 13608805.3,
+      "cv": 0.511
+    },
+    "USGS-11264500": {
+      "name": "Merced, Happy Isles (CA)",
+      "n_years": 111,
+      "mean_cfs": 355.37,
+      "var_cfs2": 27503.52,
+      "cv": 0.467
+    },
+    "USGS-11266500": {
+      "name": "Merced, Pohono (CA)",
+      "n_years": 110,
+      "mean_cfs": 630.57,
+      "var_cfs2": 95409.29,
+      "cv": 0.49
+    },
+    "USGS-11237500": {
+      "name": "Pitman Creek (CA)",
+      "n_years": 97,
+      "mean_cfs": 42.98,
+      "var_cfs2": 750.52,
+      "cv": 0.637
+    },
+    "USGS-11315000": {
+      "name": "Cole Creek (CA)",
+      "n_years": 97,
+      "mean_cfs": 63.83,
+      "var_cfs2": 821.25,
+      "cv": 0.449
+    },
+    "USGS-10336676": {
+      "name": "Ward Creek (CA)",
+      "n_years": 54,
+      "mean_cfs": 25.71,
+      "var_cfs2": 226.57,
+      "cv": 0.586
+    },
+    "USGS-12358500": {
+      "name": "MF Flathead (MT)",
+      "n_years": 87,
+      "mean_cfs": 2864.04,
+      "var_cfs2": 415841.07,
+      "cv": 0.225
+    },
+    "USGS-06191500": {
+      "name": "Yellowstone (MT)",
+      "n_years": 120,
+      "mean_cfs": 3110.6,
+      "var_cfs2": 454992.6,
+      "cv": 0.217
+    },
+    "USGS-13185000": {
+      "name": "Boise (ID)",
+      "n_years": 115,
+      "mean_cfs": 1189.85,
+      "var_cfs2": 134818.4,
+      "cv": 0.309
+    },
+    "USGS-13317000": {
+      "name": "Salmon (ID)",
+      "n_years": 114,
+      "mean_cfs": 11055.2,
+      "var_cfs2": 8281053.27,
+      "cv": 0.26
+    },
+    "USGS-09361500": {
+      "name": "Animas (CO)",
+      "n_years": 114,
+      "mean_cfs": 788.74,
+      "var_cfs2": 73159.78,
+      "cv": 0.343
+    },
+    "USGS-09112500": {
+      "name": "East River (CO)",
+      "n_years": 104,
+      "mean_cfs": 325.21,
+      "var_cfs2": 11003.55,
+      "cv": 0.323
+    },
+    "USGS-12451000": {
+      "name": "Stehekin (WA)",
+      "n_years": 103,
+      "mean_cfs": 1408.48,
+      "var_cfs2": 78422.76,
+      "cv": 0.199
+    },
+    "USGS-10128500": {
+      "name": "Weber (UT)",
+      "n_years": 122,
+      "mean_cfs": 212.84,
+      "var_cfs2": 4493.78,
+      "cv": 0.315
+    },
+    "USGS-11335000": {
+      "name": "Cosumnes (CA)",
+      "n_years": 119,
+      "mean_cfs": 498.25,
+      "var_cfs2": 129356.91,
+      "cv": 0.722
+    },
+    "USGS-11413000": {
+      "name": "N Yuba (CA)",
+      "n_years": 95,
+      "mean_cfs": 744.89,
+      "var_cfs2": 123991.89,
+      "cv": 0.473
+    },
+    "USGS-12134500": {
+      "name": "Skykomish (WA)",
+      "n_years": 98,
+      "mean_cfs": 3975.04,
+      "var_cfs2": 691324.92,
+      "cv": 0.209
+    },
+    "USGS-12167000": {
+      "name": "NF Stillaguamish (WA)",
+      "n_years": 98,
+      "mean_cfs": 1890.34,
+      "var_cfs2": 144214.31,
+      "cv": 0.201
+    },
+    "USGS-14222500": {
+      "name": "EF Lewis (WA)",
+      "n_years": 97,
+      "mean_cfs": 735.77,
+      "var_cfs2": 22705.8,
+      "cv": 0.205
+    },
+    "USGS-14113000": {
+      "name": "Klickitat (WA)",
+      "n_years": 100,
+      "mean_cfs": 1570.55,
+      "var_cfs2": 226282.22,
+      "cv": 0.303
+    }
+  }
+}

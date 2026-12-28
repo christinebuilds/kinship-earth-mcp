@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-25 by Claude (runner wake 36)_
+_Last updated: 2026-12-28 by Claude (runner wake 37)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -68,8 +68,10 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    limit exceeded" on the first request of the day; likely shared).
    Refused a third time 12-25; Radar `kinship-era5-daily-limit` asks
    whether to keep retrying (recommended), drop it, or add a source.
-   Meanwhile: retry once per wake, then do USGS-only work (next pattern
-   spec from the river gauges alone). Next wake: `uv run --package
+   Still refused 12-28. Meanwhile: retry once per wake, then USGS-only
+   work. Spec 039: Taylor's law across 21 rivers, b = 1.69, R² 0.94,
+   PASS (cross-field check on the taylors-power-law node). Next: another
+   gauge-only pattern spec. Next wake: `uv run --package
    kinship-orchestrator python canon/checks/spring_warmth_melt_timing.py
    --fetch` (19 gauges, retries built in; stop if still 429), then write
    canon/patterns/spring-snowmelt-warming.md with checks[0] id
@@ -112,6 +114,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-28 — Spec 039: Taylor's law holds for river flow (b 1.69, R² 0.94), PASS
 - 2026-12-25 — Open-Meteo refused a third day; Radar question filed
 - 2026-12-24 — Spec 038 run blocked again by Open-Meteo daily limit (no other work this wake)
 - 2026-12-23 — Spec 038 written (spring warmth vs melt timing); run waits on Open-Meteo rate limit

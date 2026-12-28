@@ -1,42 +1,101 @@
 ---
-id: taylors-power-law
-name: Taylor's power law
-aliases: [fluctuation scaling, Taylor's law, TPL]
-kind: empirical_law
-status: conjecture
-layer: population
-statement_plain: >
-  For a species counted repeatedly across sites or times, the variance of
-  counts grows as a power of the mean, with an exponent between 1 and 2.
-statement_formal: "Var(N) = a · E[N]^b,  1 ≤ b ≤ 2 (typically)"
-variables:
-  - {symbol: N, meaning: abundance count per sample, unit: individuals}
-  - {symbol: b, meaning: scaling exponent, unit: dimensionless, typical: "1.0–2.0", source: Taylor 1961}
-regime:
-  taxa: [all]
-  scales: [sample-to-site, site-to-region]
-  conditions: ["requires true counts, not presence-only records"]
-known_exceptions:
-  - "b > 2 reported for some strongly aggregated or epidemic-like populations"
-evidence:
-  - {type: paper, doi: 10.1038/189732a0, ref: "Taylor 1961, Nature 189:732", role: origin}
-  - {type: paper, doi: 10.1080/00018730801893043, ref: "Eisler, Bartos & Kertész 2008, Adv. Phys. 57:89", role: cross_field_review}
-  - {type: dataset, source: neon, product: DP1.10003.001, role: check, note: "breeding landbird point counts"}
-checks:
-  - id: neon-landbird-tpl
-    runner: canon/checks/taylors_power_law.py
-    data: {adapter: neonscience, product: DP1.10003.001}
-    expect: {b_between: [1.0, 2.0], min_species: 20}
-    last_run: null
-    result: null
-edges:
-  - {to: tweedie-distributions, type: ANALOG_OF, field: statistics, note: "same variance–mean form"}
-  - {to: fluctuation-scaling-physics, type: ANALOG_OF, field: physics, note: "Eisler et al. 2008 review spans ecology, finance, networks"}
-  - {to: density-dependence, type: INFORMS}
-open_questions:
-  - "Is b a property of the species, the sampling scale, or the statistical process? (unresolved since the 1980s)"
-contributors: [christinesu]
+aliases:
+- fluctuation scaling
+- Taylor's law
+- TPL
 care_status: public
+checks:
+- data:
+    adapter: neonscience
+    product: DP1.10003.001
+  expect:
+    b_between:
+    - 1.0
+    - 2.0
+    min_species: 20
+  id: neon-landbird-tpl
+  last_run: null
+  result: null
+  runner: canon/checks/taylors_power_law.py
+- data:
+    adapter: usgs-nwis
+    method: 'cross-field: log variance vs log mean of annual flow across 21 rivers'
+  expect:
+    b_ci95_within:
+    - 1.0
+    - 2.0
+    r2_at_least: 0.8
+  id: usgs-annual-flow-tpl-crossfield
+  last_run: '2026-12-28T18:49:52+00:00'
+  result:
+    b: 1.688
+    b_ci95:
+    - 1.505
+    - 1.865
+    n_gauges: 21
+    pass: true
+    r2: 0.942
+    snapshot: canon/snapshots/results/taylors-law-rivers.json
+  runner: canon/checks/taylors_law_rivers.py
+contributors:
+- christinesu
+edges:
+- field: statistics
+  note: same variance–mean form
+  to: tweedie-distributions
+  type: ANALOG_OF
+- field: physics
+  note: Eisler et al. 2008 review spans ecology, finance, networks
+  to: fluctuation-scaling-physics
+  type: ANALOG_OF
+- to: density-dependence
+  type: INFORMS
+evidence:
+- doi: 10.1038/189732a0
+  ref: Taylor 1961, Nature 189:732
+  role: origin
+  type: paper
+- doi: 10.1080/00018730801893043
+  ref: Eisler, Bartos & Kertész 2008, Adv. Phys. 57:89
+  role: cross_field_review
+  type: paper
+- note: breeding landbird point counts
+  product: DP1.10003.001
+  role: check
+  source: neon
+  type: dataset
+id: taylors-power-law
+kind: empirical_law
+known_exceptions:
+- b > 2 reported for some strongly aggregated or epidemic-like populations
+layer: population
+name: Taylor's power law
+open_questions:
+- Is b a property of the species, the sampling scale, or the statistical process?
+  (unresolved since the 1980s)
+regime:
+  conditions:
+  - requires true counts, not presence-only records
+  scales:
+  - sample-to-site
+  - site-to-region
+  taxa:
+  - all
+statement_formal: Var(N) = a · E[N]^b,  1 ≤ b ≤ 2 (typically)
+statement_plain: 'For a species counted repeatedly across sites or times, the variance
+  of counts grows as a power of the mean, with an exponent between 1 and 2.
+
+  '
+status: conjecture
+variables:
+- meaning: abundance count per sample
+  symbol: N
+  unit: individuals
+- meaning: scaling exponent
+  source: Taylor 1961
+  symbol: b
+  typical: 1.0–2.0
+  unit: dimensionless
 ---
 
 **Status note.** Marked `conjecture` in this canon until a human reviewer
@@ -82,3 +141,19 @@ derived the law from a family of statistical distributions, and Cohen and Xu
 sampling alone. Both readings remain open.
 
 TODO: a second check on eBird counts (spec 018 defers it).
+
+## Cross-field check: river flow (2026-12-28): passes
+
+While the bird-count check waits on a NEON token, the same law was tested on
+something else that fluctuates: the year-to-year flow of 21 unregulated
+western rivers, from a 26 cfs Tahoe creek to the Salmon at 11,000 cfs.
+Written down before the run (spec 039): pass if the exponent's 95% range sits
+inside 1 to 2 and the fit explains at least 80% of the spread. It does:
+b = 1.69 (1.51 to 1.87), R² = 0.94. Below 2 means big rivers swing by a
+smaller fraction of their mean than small creeks, as you would expect if a
+large basin averages over more storms.
+
+This checks the analog edge, not the ecological claim: the node stays a
+conjecture about counts of living things until the bird check runs and a
+person reviews it. Arid and coastal rivers (Cosumnes, Eel) swing more than
+their size predicts, a reminder that size is not the only driver.

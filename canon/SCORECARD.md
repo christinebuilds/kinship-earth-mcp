@@ -24,5 +24,6 @@ alone leaves it at `conjecture`.
 | Hurst phenomenon | conjecture | `western-gauges-hurst` | fail | 3 of 19 gauges | 2026-12-16 |
 |  |  | `western-gauges-hurst-pooled` | pass | – | 2026-12-16 |
 | Taylor's power law | conjecture | `neon-landbird-tpl` | not run yet | – | – |
+|  |  | `usgs-annual-flow-tpl-crossfield` | pass | – | 2026-12-28 |
 
-**8 patterns, 15 checks:** 10 pass, 4 fail, 1 not run yet.
+**8 patterns, 16 checks:** 11 pass, 4 fail, 1 not run yet.
