@@ -1,0 +1,183 @@
+{
+  "run_at": "2026-12-29T18:58:29+00:00",
+  "expect": "Spearman(Mar-May temp, CT) < 0, one-sided p < 0.05 at >= 10 gauges (spec 038)",
+  "n_gauges": 19,
+  "gauges_meeting": 18,
+  "gauges_negative": 19,
+  "gauges_negative_detrended": 19,
+  "median_days_per_degC": -5.7,
+  "pass": true,
+  "per_gauge": {
+    "USGS-11264500": {
+      "n_years": 76,
+      "spearman": -0.705,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -6.3,
+      "spearman_detrended": -0.68,
+      "name": "Merced R at Happy Isles"
+    },
+    "USGS-11266500": {
+      "n_years": 76,
+      "spearman": -0.704,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -5.9,
+      "spearman_detrended": -0.691,
+      "name": "Merced R at Pohono Bridge"
+    },
+    "USGS-11237500": {
+      "n_years": 76,
+      "spearman": -0.629,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -6.7,
+      "spearman_detrended": -0.605,
+      "name": "Pitman Creek"
+    },
+    "USGS-11315000": {
+      "n_years": 76,
+      "spearman": -0.584,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -7.5,
+      "spearman_detrended": -0.558,
+      "name": "Cole Creek"
+    },
+    "USGS-10336676": {
+      "n_years": 53,
+      "spearman": -0.625,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -9.3,
+      "spearman_detrended": -0.611,
+      "name": "Ward Creek (Tahoe)"
+    },
+    "USGS-12358500": {
+      "n_years": 76,
+      "spearman": -0.468,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -4.4,
+      "spearman_detrended": -0.421,
+      "name": "MF Flathead (MT)"
+    },
+    "USGS-06191500": {
+      "n_years": 76,
+      "spearman": -0.622,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -6.1,
+      "spearman_detrended": -0.557,
+      "name": "Yellowstone (MT)"
+    },
+    "USGS-13185000": {
+      "n_years": 76,
+      "spearman": -0.71,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -4.7,
+      "spearman_detrended": -0.67,
+      "name": "Boise (ID)"
+    },
+    "USGS-13317000": {
+      "n_years": 76,
+      "spearman": -0.628,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -4.7,
+      "spearman_detrended": -0.625,
+      "name": "Salmon (ID)"
+    },
+    "USGS-09361500": {
+      "n_years": 76,
+      "spearman": -0.478,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -4.0,
+      "spearman_detrended": -0.572,
+      "name": "Animas (CO)"
+    },
+    "USGS-09112500": {
+      "n_years": 76,
+      "spearman": -0.563,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -5.7,
+      "spearman_detrended": -0.578,
+      "name": "East River (CO)"
+    },
+    "USGS-12451000": {
+      "n_years": 76,
+      "spearman": -0.472,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -6.8,
+      "spearman_detrended": -0.424,
+      "name": "Stehekin (WA)"
+    },
+    "USGS-10128500": {
+      "n_years": 76,
+      "spearman": -0.683,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -5.8,
+      "spearman_detrended": -0.683,
+      "name": "Weber (UT)"
+    },
+    "USGS-11335000": {
+      "n_years": 76,
+      "spearman": -0.355,
+      "p_one_sided": 0.001,
+      "meets": true,
+      "days_per_degC": -5.3,
+      "spearman_detrended": -0.377,
+      "name": "Cosumnes (CA)"
+    },
+    "USGS-11413000": {
+      "n_years": 76,
+      "spearman": -0.515,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -5.0,
+      "spearman_detrended": -0.533,
+      "name": "N Yuba (CA)"
+    },
+    "USGS-12134500": {
+      "n_years": 76,
+      "spearman": -0.567,
+      "p_one_sided": 0.0005,
+      "meets": true,
+      "days_per_degC": -7.4,
+      "spearman_detrended": -0.54,
+      "name": "Skykomish (WA)"
+    },
+    "USGS-12167000": {
+      "n_years": 76,
+      "spearman": -0.345,
+      "p_one_sided": 0.0015,
+      "meets": true,
+      "days_per_degC": -4.3,
+      "spearman_detrended": -0.256,
+      "name": "NF Stillaguamish (WA)"
+    },
+    "USGS-14222500": {
+      "n_years": 76,
+      "spearman": -0.098,
+      "p_one_sided": 0.1814,
+      "meets": false,
+      "days_per_degC": -1.2,
+      "spearman_detrended": -0.183,
+      "name": "EF Lewis (WA)"
+    },
+    "USGS-14113000": {
+      "n_years": 76,
+      "spearman": -0.336,
+      "p_one_sided": 0.0015,
+      "meets": true,
+      "days_per_degC": -2.1,
+      "spearman_detrended": -0.41,
+      "name": "Klickitat (WA)"
+    }
+  }
+}

@@ -25,5 +25,6 @@ alone leaves it at `conjecture`.
 |  |  | `western-gauges-hurst-pooled` | pass | – | 2026-12-16 |
 | Taylor's power law | conjecture | `neon-landbird-tpl` | not run yet | – | – |
 |  |  | `usgs-annual-flow-tpl-crossfield` | pass | – | 2026-12-28 |
+| Warmer springs, earlier melt | conjecture | `melt-gauges-spring-temp` | pass | 18 of 19 gauges | 2026-12-29 |
 
-**8 patterns, 16 checks:** 11 pass, 4 fail, 1 not run yet.
+**9 patterns, 17 checks:** 12 pass, 4 fail, 1 not run yet.

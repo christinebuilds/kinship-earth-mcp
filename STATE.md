@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-28 by Claude (runner wake 37)_
+_Last updated: 2026-12-29 by Claude (runner wake 38)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -62,25 +62,14 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    rank r 0.99, 21 gauges). Spec 036: does high BFI soften early melt?
    Right direction (rho −0.30) but p = 0.10: FAIL, recorded. Spec 037:
    early melt, earlier low point: 9/19 (needed 10), FAIL, recorded; 16/19
-   lean that way; cold rivers' lows may fall under winter ice. Spec 038
-   (warmer springs, earlier melt) written with runner and tests, not run:
-   Open-Meteo refused on 2026-12-23 and 12-24 ("Daily API request
-   limit exceeded" on the first request of the day; likely shared).
-   Refused a third time 12-25; Radar `kinship-era5-daily-limit` asks
-   whether to keep retrying (recommended), drop it, or add a source.
-   Still refused 12-28. Meanwhile: retry once per wake, then USGS-only
-   work. Spec 039: Taylor's law across 21 rivers, b = 1.69, R² 0.94,
-   PASS (cross-field check on the taylors-power-law node). Next: another
-   gauge-only pattern spec. Next wake: `uv run --package
-   kinship-orchestrator python canon/checks/spring_warmth_melt_timing.py
-   --fetch` (19 gauges, retries built in; stop if still 429), then write
-   canon/patterns/spring-snowmelt-warming.md with checks[0] id
-   melt-gauges-spring-temp, rerun to fill the result, drop the stub id,
-   regenerate the scorecard. Scorecard page done: canon/SCORECARD.md
+   lean that way; cold rivers' lows may fall under winter ice. Spec 038:
+   warmer springs, earlier melt, PASS 18/19 (about 6 days per °C; holds
+   detrended). Spec 039: Taylor's law across 21 rivers, b = 1.69, R² 0.94,
+   PASS. Next: write the next pattern spec (USGS + ERA5); go easy on
+   Open-Meteo (one fetch batch per wake). Scorecard page done: canon/SCORECARD.md
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
-- **ERA5 daily limit** (Radar `kinship-era5-daily-limit`): warm-spring test blocked 3 days.
 - **Bug #19 fix** (eBird times labeled UTC, off by 8 h): fixed with a failing
   test first; commit is on this branch and on local `fix/issue-19`. Pushing
   that branch and opening the PR was refused by this session's permission
@@ -114,6 +103,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-29 — Spec 038: warmer springs, earlier melt, 18/19 gauges, PASS
 - 2026-12-28 — Spec 039: Taylor's law holds for river flow (b 1.69, R² 0.94), PASS
 - 2026-12-25 — Open-Meteo refused a third day; Radar question filed
 - 2026-12-24 — Spec 038 run blocked again by Open-Meteo daily limit (no other work this wake)
