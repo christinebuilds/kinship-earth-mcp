@@ -18,6 +18,19 @@ checks:
     pass: true
     snapshot: canon/snapshots/results/spring-warmth-melt-timing.json
   runner: canon/checks/spring_warmth_melt_timing.py
+- data:
+    adapter: usgs-nwis+era5
+    method: 'out-of-sample: log Aug-Sep flow ~ log Oct-May volume (+ Mar-May temp)'
+  expect:
+    gauges_meeting: at least 10 of 19 snowmelt gauges
+  id: june1-forecast-augsep-oos
+  last_run: '2026-12-30T18:49:43+00:00'
+  result:
+    gauges_meeting_both: 19
+    n_gauges: 19
+    pass: true
+    snapshot: canon/snapshots/results/june-first-forecast.json
+  runner: canon/checks/june_first_forecast.py
 contributors:
 - christinesu
 edges:
@@ -109,3 +122,23 @@ Fork Lewis, is the most rain-fed of the set.
 
 Caveat: warm springs and small snowpacks go together, so this does not
 separate the two causes.
+
+## A June 1 forecast (2026-12-30): passes at all 19 rivers
+
+What a person actually knows on June 1 is how much water the river has
+carried since October and whether the spring was warm. Written down before
+the run (spec 040): fit on 1950–1990, then forecast August–September flow
+for 1991 onward, years the model never saw. Pass if adding spring
+temperature to the water-so-far forecast lowers the error at 10 or more
+rivers, with warmth pointing toward less water.
+
+It does at all 19. The forecast error drops by a median 17% (up to 40% on
+the North Yuba and Boise), and each 1 °C of spring warmth means about 15%
+less late-summer flow at the typical river, for the same water so far.
+In plain terms: on June 1, a warm spring is a usable warning of a low
+August.
+
+Caveat: this is the same point temperature as above, and 1991 onward is
+warmer than the training years, so part of the skill may come from the
+shared trend. That is still a forecast made only from information on hand
+by June 1.

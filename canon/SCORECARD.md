@@ -26,5 +26,6 @@ alone leaves it at `conjecture`.
 | Taylor's power law | conjecture | `neon-landbird-tpl` | not run yet | – | – |
 |  |  | `usgs-annual-flow-tpl-crossfield` | pass | – | 2026-12-28 |
 | Warmer springs, earlier melt | conjecture | `melt-gauges-spring-temp` | pass | 18 of 19 gauges | 2026-12-29 |
+|  |  | `june1-forecast-augsep-oos` | pass | 19 of 19 gauges | 2026-12-30 |
 
-**9 patterns, 17 checks:** 12 pass, 4 fail, 1 not run yet.
+**9 patterns, 18 checks:** 13 pass, 4 fail, 1 not run yet.

@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-29 by Claude (runner wake 38)_
+_Last updated: 2026-12-30 by Claude (runner wake 39)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -65,8 +65,11 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    lean that way; cold rivers' lows may fall under winter ice. Spec 038:
    warmer springs, earlier melt, PASS 18/19 (about 6 days per °C; holds
    detrended). Spec 039: Taylor's law across 21 rivers, b = 1.69, R² 0.94,
-   PASS. Next: write the next pattern spec (USGS + ERA5); go easy on
-   Open-Meteo (one fetch batch per wake). Scorecard page done: canon/SCORECARD.md
+   PASS. Spec 040: June 1 forecast of Aug–Sep flow, spring warmth adds
+   skill at 19/19 (median −17% error, ~−15% flow per °C), PASS. Next:
+   write the next pattern spec (USGS + ERA5); go easy on Open-Meteo.
+   Worth raising with Christine after the snowmelt review: the June 1
+   forecast is the first thing ready to show a rancher or fire district. Scorecard page done: canon/SCORECARD.md
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
@@ -103,6 +106,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2026-12-30 — Spec 040: June 1 late-summer forecast, 19/19 gauges, PASS
 - 2026-12-29 — Spec 038: warmer springs, earlier melt, 18/19 gauges, PASS
 - 2026-12-28 — Spec 039: Taylor's law holds for river flow (b 1.69, R² 0.94), PASS
 - 2026-12-25 — Open-Meteo refused a third day; Radar question filed
