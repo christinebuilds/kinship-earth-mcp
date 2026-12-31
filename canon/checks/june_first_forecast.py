@@ -60,7 +60,7 @@ def table(record, spring: dict[int, float]) -> list[dict]:
     return rows
 
 
-def evaluate(rows: list[dict], split: int = SPLIT_WY) -> dict | None:
+def evaluate(rows: list[dict], split: int = SPLIT_WY, with_year: bool = False) -> dict | None:
     tr = [r for r in rows if r["wy"] <= split]
     te = [r for r in rows if r["wy"] > split]
     if len(tr) < 10 or len(te) < 10:
@@ -68,6 +68,8 @@ def evaluate(rows: list[dict], split: int = SPLIT_WY) -> dict | None:
 
     def X(rs, with_t):
         cols = [np.ones(len(rs)), np.log([r["V"] for r in rs])]
+        if with_year:
+            cols.append(np.array([r["wy"] - 1990.0 for r in rs]))
         if with_t:
             cols.append(np.array([r["T"] for r in rs]))
         return np.column_stack(cols)
@@ -78,7 +80,7 @@ def evaluate(rows: list[dict], split: int = SPLIT_WY) -> dict | None:
         beta, *_ = np.linalg.lstsq(X(tr, wt), ytr, rcond=None)
         out[f"rmse_{name}"] = round(float(np.sqrt(np.mean((X(te, wt) @ beta - yte) ** 2))), 4)
         if wt:
-            out["t_coef"] = float(beta[2])
+            out["t_coef"] = float(beta[-1])
     out["pct_per_degC"] = round(100 * (np.exp(out.pop("t_coef")) - 1), 1)
     out["pct_per_degC"] = float(out["pct_per_degC"])
     out["t_negative"] = bool(out["pct_per_degC"] < 0)
@@ -88,16 +90,18 @@ def evaluate(rows: list[dict], split: int = SPLIT_WY) -> dict | None:
     return out
 
 
-def run(records: dict, springs: dict, names: dict, need: int = NEED) -> dict:
+def run(records: dict, springs: dict, names: dict, need: int = NEED, with_year: bool = False) -> dict:
     per = {}
     for site, rec in records.items():
-        r = evaluate(table(rec, springs[site]))
+        r = evaluate(table(rec, springs[site]), with_year=with_year)
         if r:
             per[site] = dict(r, name=names.get(site, site))
     n_meet = sum(r["meets"] for r in per.values())
     return {
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "expect": f"temp coef < 0 in training and P1 test RMSE < P0 at >= {need} gauges (spec 040)",
+        "expect": (f"with year in both models: temp coef < 0 and Q1 test RMSE < Q0 at >= {need} gauges (spec 041)"
+                   if with_year else
+                   f"temp coef < 0 in training and P1 test RMSE < P0 at >= {need} gauges (spec 040)"),
         "n_gauges": len(per), "gauges_meeting": n_meet,
         "median_improvement_pct": round(float(np.median([r["improvement_pct"] for r in per.values()])), 1) if per else None,
         "median_pct_per_degC": round(float(np.median([r["pct_per_degC"] for r in per.values()])), 1) if per else None,
@@ -105,32 +109,39 @@ def run(records: dict, springs: dict, names: dict, need: int = NEED) -> dict:
     }
 
 
-def update_node(result: dict) -> None:
+def update_node(result: dict, check_id: str = CHECK_ID, snapshot: str = "june-first-forecast.json",
+                method: str = "out-of-sample: log Aug-Sep flow ~ log Oct-May volume (+ Mar-May temp)") -> None:
     import frontmatter
     post = frontmatter.load(NODE)
     checks = post.metadata.get("checks") or []
-    entry = next((c for c in checks if c.get("id") == CHECK_ID), None)
+    entry = next((c for c in checks if c.get("id") == check_id), None)
     if entry is None:
-        entry = {"id": CHECK_ID, "runner": "canon/checks/june_first_forecast.py",
-                 "data": {"adapter": "usgs-nwis+era5",
-                          "method": "out-of-sample: log Aug-Sep flow ~ log Oct-May volume (+ Mar-May temp)"},
+        entry = {"id": check_id, "runner": "canon/checks/june_first_forecast.py",
+                 "data": {"adapter": "usgs-nwis+era5", "method": method},
                  "expect": {"gauges_meeting": "at least 10 of 19 snowmelt gauges"}}
         checks.append(entry)
     entry["last_run"] = result["run_at"]
     entry["result"] = {"pass": result["pass"], "gauges_meeting_both": result["gauges_meeting"],
                        "n_gauges": result["n_gauges"],
-                       "snapshot": "canon/snapshots/results/june-first-forecast.json"}
+                       "snapshot": f"canon/snapshots/results/{snapshot}"}
     post.metadata["checks"] = checks
     NODE.write_text(frontmatter.dumps(post) + "\n")
 
 
 def main() -> None:
+    import sys
+    trend = "--trend" in sys.argv
     names = sl.melt_sites()
     springs = {s: sw.spring_temp(sw.load_tmean(s)) for s in names}
     records = {s: st.load_snapshot(s) for s in names}
-    result = run(records, springs, names)
-    RESULT.write_text(json.dumps(result, indent=2) + "\n")
-    update_node(result)
+    result = run(records, springs, names, with_year=trend)
+    if trend:
+        (RESULT.parent / "june-first-forecast-trend.json").write_text(json.dumps(result, indent=2) + "\n")
+        update_node(result, "june1-forecast-beyond-trend", "june-first-forecast-trend.json",
+                    "out-of-sample, year term in both models: log Aug-Sep ~ log Oct-May volume + year (+ Mar-May temp)")
+    else:
+        RESULT.write_text(json.dumps(result, indent=2) + "\n")
+        update_node(result)
     for r in sorted(result["per_gauge"].values(), key=lambda r: -r["improvement_pct"]):
         print(f"{r['name']:26s} {r['pct_per_degC']:+6.1f}%/C  P0={r['rmse_P0']:.3f} P1={r['rmse_P1']:.3f} "
               f"impr={r['improvement_pct']:+.1f}% {'MEETS' if r['meets'] else ''}")

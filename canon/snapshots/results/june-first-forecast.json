@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-30T18:49:43+00:00",
+  "run_at": "2026-12-31T18:49:31+00:00",
   "expect": "temp coef < 0 in training and P1 test RMSE < P0 at >= 10 gauges (spec 040)",
   "n_gauges": 19,
   "gauges_meeting": 19,

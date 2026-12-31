@@ -37,3 +37,16 @@ def test_warmth_lowers_late_flow_is_detected():
         spring[wy] = t
     r = jf.evaluate(jf.table(rec, spring))
     assert r["meets"] and r["pct_per_degC"] < -5
+
+
+def test_trend_only_gauge_does_not_meet_with_year():
+    rng = np.random.default_rng(2)
+    rec, spring = [], {}
+    for wy in range(1950, 2021):
+        v = rng.lognormal(3, 0.3)
+        t = 5 + rng.normal(0, 1)
+        late = v * 0.1 * np.exp(-0.01 * (wy - 1950) + rng.normal(0, 0.05))
+        rec += _year(wy, v, late)
+        spring[wy] = t
+    r = jf.evaluate(jf.table(rec, spring), with_year=True)
+    assert not r["meets"]

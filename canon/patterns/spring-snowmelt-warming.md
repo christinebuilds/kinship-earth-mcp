@@ -24,12 +24,26 @@ checks:
   expect:
     gauges_meeting: at least 10 of 19 snowmelt gauges
   id: june1-forecast-augsep-oos
-  last_run: '2026-12-30T18:49:43+00:00'
+  last_run: '2026-12-31T18:49:31+00:00'
   result:
     gauges_meeting_both: 19
     n_gauges: 19
     pass: true
     snapshot: canon/snapshots/results/june-first-forecast.json
+  runner: canon/checks/june_first_forecast.py
+- data:
+    adapter: usgs-nwis+era5
+    method: 'out-of-sample, year term in both models: log Aug-Sep ~ log Oct-May volume
+      + year (+ Mar-May temp)'
+  expect:
+    gauges_meeting: at least 10 of 19 snowmelt gauges
+  id: june1-forecast-beyond-trend
+  last_run: '2026-12-31T18:49:17+00:00'
+  result:
+    gauges_meeting_both: 5
+    n_gauges: 19
+    pass: false
+    snapshot: canon/snapshots/results/june-first-forecast-trend.json
   runner: canon/checks/june_first_forecast.py
 contributors:
 - christinesu
@@ -142,3 +156,24 @@ Caveat: this is the same point temperature as above, and 1991 onward is
 warmer than the training years, so part of the skill may come from the
 shared trend. That is still a forecast made only from information on hand
 by June 1.
+
+## The same forecast, with the trend allowed for (2026-12-31): fails
+
+The June 1 result above carried a caveat: the test years are warmer than the
+training years, so the skill might come from the long-term drift rather than
+from this year's spring. Written down before the run (spec 041): give both
+forecasts a straight-line year term and ask again whether spring warmth
+helps at 10 or more rivers. It helps at only 5 of 19, so the check fails and
+is recorded as a fail.
+
+What this means for the June 1 forecast: it works, but this test cannot yet
+show how much of its skill is "this spring was warm" and how much is "late
+summers have been getting drier". Until that is settled, it should be shown
+as a forecast that includes the trend, not as proof that one warm April
+predicts one low August.
+
+Noted after the fact, not counted: warmth still pointed toward less water at
+all 19 rivers in the training years, and the year-only baseline itself
+forecast worse than spec 040's at many rivers (a straight line carried 30
+years past its data). A fairer design, such as fitting on a moving window or
+detrending both series first, would need a new test written down first.
