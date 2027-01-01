@@ -90,16 +90,53 @@ def evaluate(rows: list[dict], split: int = SPLIT_WY, with_year: bool = False) -
     return out
 
 
+def evaluate_rolling(rows: list[dict], first: int = SPLIT_WY + 1, window: int = 30,
+                     min_rows: int = 25) -> dict | None:
+    """Refit P0 and P1 each year on the preceding ``window`` water years; forecast that year."""
+    by = {r["wy"]: r for r in rows}
+    err0, err1, coefs = [], [], []
+    for wy in sorted(by):
+        if wy < first:
+            continue
+        tr = [by[y] for y in range(wy - window, wy) if y in by]
+        if len(tr) < min_rows:
+            continue
+        ytr = np.log([r["L"] for r in tr])
+        lv = np.log([r["V"] for r in tr])
+        X0 = np.column_stack([np.ones(len(tr)), lv])
+        X1 = np.column_stack([X0, [r["T"] for r in tr]])
+        b0, *_ = np.linalg.lstsq(X0, ytr, rcond=None)
+        b1, *_ = np.linalg.lstsq(X1, ytr, rcond=None)
+        r = by[wy]
+        x0 = np.array([1.0, np.log(r["V"])])
+        obs = np.log(r["L"])
+        err0.append(float(x0 @ b0 - obs))
+        err1.append(float(np.append(x0, r["T"]) @ b1 - obs))
+        coefs.append(float(b1[2]))
+    if len(err0) < 10:
+        return None
+    r0, r1 = float(np.sqrt(np.mean(np.square(err0)))), float(np.sqrt(np.mean(np.square(err1))))
+    med = float(np.median(coefs))
+    return {"n_forecasts": len(err0), "rmse_P0": round(r0, 4), "rmse_P1": round(r1, 4),
+            "pct_per_degC": round(float(100 * (np.exp(med) - 1)), 1),
+            "t_negative": bool(med < 0), "p1_beats_p0": bool(r1 < r0),
+            "meets": bool(med < 0 and r1 < r0),
+            "improvement_pct": round(100 * (r0 - r1) / r0, 1)}
+
+
 def run(records: dict, springs: dict, names: dict, need: int = NEED, with_year: bool = False) -> dict:
     per = {}
     for site, rec in records.items():
-        r = evaluate(table(rec, springs[site]), with_year=with_year)
+        rows = table(rec, springs[site])
+        r = evaluate_rolling(rows) if with_year == "rolling" else evaluate(rows, with_year=bool(with_year))
         if r:
             per[site] = dict(r, name=names.get(site, site))
     n_meet = sum(r["meets"] for r in per.values())
     return {
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "expect": (f"with year in both models: temp coef < 0 and Q1 test RMSE < Q0 at >= {need} gauges (spec 041)"
+        "expect": (f"rolling 30-year refit: P1 RMSE < P0 and median temp coef < 0 at >= {need} gauges (spec 042)"
+                   if with_year == "rolling" else
+                   f"with year in both models: temp coef < 0 and Q1 test RMSE < Q0 at >= {need} gauges (spec 041)"
                    if with_year else
                    f"temp coef < 0 in training and P1 test RMSE < P0 at >= {need} gauges (spec 040)"),
         "n_gauges": len(per), "gauges_meeting": n_meet,
@@ -131,11 +168,16 @@ def update_node(result: dict, check_id: str = CHECK_ID, snapshot: str = "june-fi
 def main() -> None:
     import sys
     trend = "--trend" in sys.argv
+    rolling = "--rolling" in sys.argv
     names = sl.melt_sites()
     springs = {s: sw.spring_temp(sw.load_tmean(s)) for s in names}
     records = {s: st.load_snapshot(s) for s in names}
-    result = run(records, springs, names, with_year=trend)
-    if trend:
+    result = run(records, springs, names, with_year="rolling" if rolling else trend)
+    if rolling:
+        (RESULT.parent / "june-first-forecast-rolling.json").write_text(json.dumps(result, indent=2) + "\n")
+        update_node(result, "june1-forecast-rolling", "june-first-forecast-rolling.json",
+                    "rolling 30-year refit each year 1991 on: log Aug-Sep ~ log Oct-May volume (+ Mar-May temp)")
+    elif trend:
         (RESULT.parent / "june-first-forecast-trend.json").write_text(json.dumps(result, indent=2) + "\n")
         update_node(result, "june1-forecast-beyond-trend", "june-first-forecast-trend.json",
                     "out-of-sample, year term in both models: log Aug-Sep ~ log Oct-May volume + year (+ Mar-May temp)")

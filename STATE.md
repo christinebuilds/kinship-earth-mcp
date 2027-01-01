@@ -1,6 +1,6 @@
 # STATE — Kinship Earth MCP
 
-_Last updated: 2026-12-31 by Claude (runner wake 40)_
+_Last updated: 2027-01-01 by Claude (runner wake 41)_
 
 ## Where we are
 Direction: `docs/DIRECTION.md` (read first). "Is this normal for here, and
@@ -68,10 +68,11 @@ Open-Meteo archive and NEON. `api.inaturalist.org` is still refused.
    PASS. Spec 040: June 1 forecast of Aug–Sep flow, spring warmth adds
    skill at 19/19 (median −17% error, ~−15% flow per °C), PASS. Spec 041:
    with a year term in both models warmth helps at only 5/19, FAIL; so
-   the June 1 skill may be partly the long-term drift. Next: a fairer
-   design written down first (e.g. detrend both series, or rolling
-   training window), then raise the forecast with Christine only if it
-   holds year to year. Scorecard page done: canon/SCORECARD.md
+   the June 1 skill may be partly the long-term drift. Spec 042:
+   rolling 30-year refit, warmth helps at 17/19, PASS (chosen after 041,
+   so weighed with it). Next: write the next pattern spec (USGS + ERA5).
+   Once she answers the snowmelt review, ask on the Radar whether to put
+   the June 1 forecast in front of users (snow-dominated rivers only). Scorecard page done: canon/SCORECARD.md
    (regenerate with tools/canon_scorecard.py after any check run).
 
 ## Waiting on Christine
@@ -108,6 +109,7 @@ Project Radar (https://claude.ai/artifact/4e5P3qeCmC1rctQUrn651Q):
 - `EcologicalGraph` keeps one edge per node pair.
 
 ## Recently done
+- 2027-01-01 — Spec 042: June 1 forecast on a rolling refit, 17/19, PASS
 - 2026-12-31 — Spec 041: June 1 forecast with trend allowed for, 5/19, FAIL
 - 2026-12-30 — Spec 040: June 1 late-summer forecast, 19/19 gauges, PASS
 - 2026-12-29 — Spec 038: warmer springs, earlier melt, 18/19 gauges, PASS

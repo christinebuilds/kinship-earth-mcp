@@ -50,3 +50,20 @@ def test_trend_only_gauge_does_not_meet_with_year():
         spring[wy] = t
     r = jf.evaluate(jf.table(rec, spring), with_year=True)
     assert not r["meets"]
+
+
+def _drifting(seed, warmth_effect):
+    rng = np.random.default_rng(seed)
+    rec, spring = [], {}
+    for wy in range(1950, 2021):
+        v = rng.lognormal(3, 0.3)
+        t = 5 + rng.normal(0, 1) + 0.03 * (wy - 1950)
+        late = v * 0.1 * np.exp(-0.01 * (wy - 1950) - warmth_effect * (t - 5) + rng.normal(0, 0.05))
+        rec += _year(wy, v, late)
+        spring[wy] = t
+    return jf.table(rec, spring)
+
+
+def test_rolling_detects_warmth_not_drift_alone():
+    assert jf.evaluate_rolling(_drifting(3, 0.15))["meets"]
+    assert not jf.evaluate_rolling(_drifting(4, 0.0))["meets"]

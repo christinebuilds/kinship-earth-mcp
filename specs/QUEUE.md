@@ -56,6 +56,7 @@
 | 39 | `039-taylors-law-river-flow.md` | done | 2026-12-28 | 2026-12-28 | Cross-field Taylor's law on annual flow, 21 rivers: b = 1.69 (95% 1.51–1.87), R² 0.94, PASS. Node stays conjecture; NEON bird check still the ecological test |
 | 40 | `040-june-first-late-summer-forecast.md` | done | 2026-12-30 | 2026-12-30 | June 1 forecast: adding Mar–May temperature to Oct–May volume beats volume alone out of sample at 19/19 gauges; median error −17%; about −15% Aug–Sep flow per °C. PASS |
 | 41 | `041-june-first-forecast-beyond-trend.md` | done | 2026-12-31 | 2026-12-31 | Same forecast with a year term in both models: warmth helps at 5/19, FAIL as pre-registered. June 1 skill not yet separable from the long-term drift; temp coefficient still negative at 19/19 in training |
+| 42 | `042-june-first-forecast-rolling.md` | done | 2027-01-01 | 2027-01-01 | Rolling 30-year refit: warmth improves the June 1 forecast at 17/19 (median −14% error; misses are the two most rain-fed rivers), PASS. Design chosen after 041; weighed with 040/041 |
 | 20 | `020-canon-mcp-tools.md` | done | 2026-11-24 | 2026-11-25 | Five canon tools + ecology_memory_recall(pattern=...); 15 tests. Fully offline |
 | 21 | `021-canon-ci-and-contributing.md` | blocked | 2026-11-26 | | Parts 1–2 done 2026-11-26: tools/canon_ci.py, docs/CONTRIBUTING-canon.md, 6 tests. Part 3 (workflow files, incl. the approved CI split that unsticks PR #17) needs a session allowed to edit .github/workflows |
 
@@ -71,7 +72,7 @@
 
 - **Specs ready:** 0, plus 3 blocked on network access
 - **Specs queued (need writing):** 3
-- **Specs done:** 23
+- **Specs done:** 24
 - **Buffer:** 0 ready. 016, 018, 019 blocked on hosts or the NEON token; 021 part 3 needs workflow-edit permission; 023 proposed
 
 > When buffer drops to 2 or fewer, the next interactive session should prioritize writing more specs.

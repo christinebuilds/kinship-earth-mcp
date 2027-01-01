@@ -45,6 +45,20 @@ checks:
     pass: false
     snapshot: canon/snapshots/results/june-first-forecast-trend.json
   runner: canon/checks/june_first_forecast.py
+- data:
+    adapter: usgs-nwis+era5
+    method: 'rolling 30-year refit each year 1991 on: log Aug-Sep ~ log Oct-May volume
+      (+ Mar-May temp)'
+  expect:
+    gauges_meeting: at least 10 of 19 snowmelt gauges
+  id: june1-forecast-rolling
+  last_run: '2027-01-01T18:49:35+00:00'
+  result:
+    gauges_meeting_both: 17
+    n_gauges: 19
+    pass: true
+    snapshot: canon/snapshots/results/june-first-forecast-rolling.json
+  runner: canon/checks/june_first_forecast.py
 contributors:
 - christinesu
 edges:
@@ -177,3 +191,23 @@ all 19 rivers in the training years, and the year-only baseline itself
 forecast worse than spec 040's at many rivers (a straight line carried 30
 years past its data). A fairer design, such as fitting on a moving window or
 detrending both series first, would need a new test written down first.
+
+## The same forecast, refitted every year (2027-01-01): passes
+
+The straight-line test above may have been unfair to both forecasts, since a
+line carried 30 years past its data forecasts badly on its own. The usual
+fix in practice is to refit every year on only the last 30 years, so a slow
+drift is absorbed and any gain from temperature has to come from this spring
+being warmer or cooler than recent ones. Written down before the run (spec
+042): pass if warmth improves the rolling forecast at 10 or more rivers.
+
+It does at 17 of 19, with a median 14% lower error (35% on the North Yuba,
+33% on the Weber), about 15% less late-summer flow per 1 °C. The two misses,
+the North Fork Stillaguamish and East Fork Lewis, are the most rain-fed
+rivers in the set, where snow matters least.
+
+How to weigh the three results together: the forecast works (spec 040); a
+crude trend adjustment erased it (spec 041); a standard rolling refit brings
+it back (spec 042). Spec 042's design was chosen after 041's failure, so it
+is not as strong as a test set in advance of everything. Together they
+point to real year-to-year skill, best at snow-dominated rivers.

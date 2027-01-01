@@ -1,0 +1,220 @@
+{
+  "run_at": "2027-01-01T18:49:35+00:00",
+  "expect": "rolling 30-year refit: P1 RMSE < P0 and median temp coef < 0 at >= 10 gauges (spec 042)",
+  "n_gauges": 19,
+  "gauges_meeting": 17,
+  "median_improvement_pct": 13.7,
+  "median_pct_per_degC": -15.3,
+  "pass": true,
+  "per_gauge": {
+    "USGS-11264500": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.8248,
+      "rmse_P1": 0.7439,
+      "pct_per_degC": -24.2,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 9.8,
+      "name": "Merced R at Happy Isles"
+    },
+    "USGS-11266500": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.6694,
+      "rmse_P1": 0.5677,
+      "pct_per_degC": -21.6,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 15.2,
+      "name": "Merced R at Pohono Bridge"
+    },
+    "USGS-11237500": {
+      "n_forecasts": 35,
+      "rmse_P0": 1.0446,
+      "rmse_P1": 0.7951,
+      "pct_per_degC": -34.8,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 23.9,
+      "name": "Pitman Creek"
+    },
+    "USGS-11315000": {
+      "n_forecasts": 35,
+      "rmse_P0": 1.1368,
+      "rmse_P1": 1.0266,
+      "pct_per_degC": -28.5,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 9.7,
+      "name": "Cole Creek"
+    },
+    "USGS-10336676": {
+      "n_forecasts": 26,
+      "rmse_P0": 1.1372,
+      "rmse_P1": 0.981,
+      "pct_per_degC": -37.0,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 13.7,
+      "name": "Ward Creek (Tahoe)"
+    },
+    "USGS-12358500": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.3451,
+      "rmse_P1": 0.3253,
+      "pct_per_degC": -10.0,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 5.7,
+      "name": "MF Flathead (MT)"
+    },
+    "USGS-06191500": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.3245,
+      "rmse_P1": 0.2615,
+      "pct_per_degC": -17.6,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 19.4,
+      "name": "Yellowstone (MT)"
+    },
+    "USGS-13185000": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.1873,
+      "rmse_P1": 0.1538,
+      "pct_per_degC": -8.4,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 17.9,
+      "name": "Boise (ID)"
+    },
+    "USGS-13317000": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.2405,
+      "rmse_P1": 0.1967,
+      "pct_per_degC": -9.8,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 18.2,
+      "name": "Salmon (ID)"
+    },
+    "USGS-09361500": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.4542,
+      "rmse_P1": 0.4064,
+      "pct_per_degC": -11.6,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 10.5,
+      "name": "Animas (CO)"
+    },
+    "USGS-09112500": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.3945,
+      "rmse_P1": 0.3749,
+      "pct_per_degC": -15.3,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 5.0,
+      "name": "East River (CO)"
+    },
+    "USGS-12451000": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.3294,
+      "rmse_P1": 0.2798,
+      "pct_per_degC": -16.7,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 15.1,
+      "name": "Stehekin (WA)"
+    },
+    "USGS-10128500": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.3098,
+      "rmse_P1": 0.2075,
+      "pct_per_degC": -16.6,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 33.0,
+      "name": "Weber (UT)"
+    },
+    "USGS-11335000": {
+      "n_forecasts": 34,
+      "rmse_P0": 1.3915,
+      "rmse_P1": 1.3816,
+      "pct_per_degC": -21.2,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 0.7,
+      "name": "Cosumnes (CA)"
+    },
+    "USGS-11413000": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.2028,
+      "rmse_P1": 0.1318,
+      "pct_per_degC": -8.3,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 35.0,
+      "name": "N Yuba (CA)"
+    },
+    "USGS-12134500": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.4533,
+      "rmse_P1": 0.4397,
+      "pct_per_degC": -10.8,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 3.0,
+      "name": "Skykomish (WA)"
+    },
+    "USGS-12167000": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.4243,
+      "rmse_P1": 0.4375,
+      "pct_per_degC": 0.7,
+      "t_negative": false,
+      "p1_beats_p0": false,
+      "meets": false,
+      "improvement_pct": -3.1,
+      "name": "NF Stillaguamish (WA)"
+    },
+    "USGS-14222500": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.4342,
+      "rmse_P1": 0.4536,
+      "pct_per_degC": 1.4,
+      "t_negative": false,
+      "p1_beats_p0": false,
+      "meets": false,
+      "improvement_pct": -4.5,
+      "name": "EF Lewis (WA)"
+    },
+    "USGS-14113000": {
+      "n_forecasts": 35,
+      "rmse_P0": 0.1167,
+      "rmse_P1": 0.0978,
+      "pct_per_degC": -6.1,
+      "t_negative": true,
+      "p1_beats_p0": true,
+      "meets": true,
+      "improvement_pct": 16.2,
+      "name": "Klickitat (WA)"
+    }
+  }
+}
